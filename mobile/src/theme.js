@@ -1,0 +1,17 @@
+export const COLORS = {
+  navy950: '#040b18',
+  navy900: '#081733',
+  navy800: '#0f2957',
+  navy700: '#173d7a',
+  black950: '#05070b',
+  black900: '#0d1117',
+  white: '#ffffff',
+  surface50: '#f8fafc',
+  surface100: '#eef2f7',
+  ink: '#0b1220',
+  muted: '#475569',
+  border: '#cbd5e1',
+  accentBlue: '#93c5fd',
+  success: '#15803d',
+  danger: '#b91c1c',
+};

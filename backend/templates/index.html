@@ -1,0 +1,725 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ travels_name }} | All-India Tour & Travels Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  {% if razorpay_live %}
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  {% endif %}
+</head>
+<body>
+  <!-- Top Black & White Announcement Ribbon -->
+  <div class="top-ribbon">
+    <div class="container ribbon-inner">
+      <span>🇮🇳 Tamil Nadu • Kerala • Karnataka • All Over India Permit Fleet</span>
+      <span>✦ Bulk Booking Offer: Use <strong>GUNABULK20</strong> for Flat 20% OFF</span>
+      <span>📞 Book Now: <strong>{{ travels_phone }}</strong></span>
+    </div>
+  </div>
+
+  <!-- Navigation (Deep Navy & Black) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-crest">G</div>
+        <div>
+          <div class="brand-name">{{ travels_name }}</div>
+          <div class="brand-sub">TRAVEL WITH TRUST • ALL OVER INDIA</div>
+        </div>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#booking">Book Now</a>
+        <a href="#fleet">Our Fleet</a>
+        <a href="#offers">Bulk Offers</a>
+        <a href="#packages">Tour Packages</a>
+        <a href="#reviews">Video Reviews</a>
+        <a href="/my-bookings/" id="navMyBookingsLink">👤 My Bookings</a>
+        <a href="#app-download" class="nav-app-pill">📱 Download App</a>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section (Reference Poster Layout in Navy Blue, Black & White) -->
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <img src="{% static 'images/hero-banner.jpg' %}" alt="Guna Tour & Travels Luxury Innova & Tempo Traveller Fleet" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <!-- Top-Center Hanging Trust Shield (Reference Poster) -->
+    <div class="poster-shield">
+      <div class="shield-stars">★ ★ ★</div>
+      <strong>TRAVEL</strong>
+      <span>WITH TRUST</span>
+      <small>SINCE DAY ONE</small>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tagline">Travel in Comfort, Arrive with Happiness</div>
+        <h1>GUNA<br/><span>TOURS &amp; TRAVELS</span></h1>
+        <div class="hero-stars">★ &nbsp; ★ &nbsp; ★</div>
+        <div class="pillar-strip">SAFE &nbsp;|&nbsp; COMFORTABLE &nbsp;|&nbsp; RELIABLE</div>
+        <div class="responsibility-pill">★ &nbsp; YOUR JOURNEY, OUR RESPONSIBILITY &nbsp; ★</div>
+
+        <div class="feature-pillars">
+          <div><span class="fp-icon">🛋️</span><span>SPACIOUS &amp; COMFORTABLE SEATING</span></div>
+          <div><span class="fp-icon">❄️</span><span>POWERFUL DUAL-ZONE AC</span></div>
+          <div><span class="fp-icon">🛡️</span><span>SAFE &amp; RELIABLE JOURNEY</span></div>
+          <div><span class="fp-icon">🧑‍✈️</span><span>EXPERIENCED HIGHWAY DRIVERS</span></div>
+          <div><span class="fp-icon">🧳</span><span>PERFECT FOR ALL YOUR TRAVEL NEEDS</span></div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-white">Book Your Vehicle Now →</a>
+          <a href="#offers" class="btn btn-navy-outline">Bulk Offers (Up to 20% OFF)</a>
+          <a href="#app-download" class="btn btn-black">⬇ Download Mobile App</a>
+        </div>
+      </div>
+
+      <div class="hero-right-poster">
+        <div class="memorable-script">We Make Every Journey<br/><span>Memorable!</span></div>
+
+        <div class="hero-side-card">
+          <div class="plaque-brand">GUNA</div>
+          <div class="plaque-sub">TOURS &amp; TRAVELS</div>
+          <div class="plaque-stars">★ ★ ★</div>
+          <div class="dispatch-phone">{{ travels_phone }}</div>
+
+          <div class="book-now-row">
+            <div class="book-phone-circle">📞</div>
+            <div>
+              <span class="dispatch-badge">BOOK NOW</span>
+              <div class="book-now-num">{{ travels_phone }}</div>
+            </div>
+          </div>
+
+          <p class="dispatch-quote">COMFORT ON <strong>EVERY MILE</strong><br/>HAPPINESS AT <strong>EVERY DESTINATION</strong></p>
+          <div class="coverage-box">
+            📍 TAMIL NADU | KERALA | KARNATAKA<br/>
+            <strong>ALL OVER INDIA (28 STATES &amp; 8 UTs)</strong>
+          </div>
+          <div class="hero-mini-stats">
+            <div><strong>17+</strong><span>Indian Banks</span></div>
+            <div><strong>UPI</strong><span>PhonePe / GPay</span></div>
+            <div><strong>COD</strong><span>Pay at Pickup</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reference-Style White 6-Service Bar + Tagline Ribbon -->
+  <section class="services-strip">
+    <div class="our-services-tab">OUR SERVICES</div>
+    <div class="container services-strip-inner">
+      <div class="service-pill"><span>⛰️</span><strong>TOUR PACKAGES</strong></div>
+      <div class="service-pill"><span>🛕</span><strong>PILGRIMAGE TOURS</strong></div>
+      <div class="service-pill"><span>🗓️</span><strong>ONE DAY TRIPS</strong></div>
+      <div class="service-pill"><span>👨‍👩‍👧‍👦</span><strong>FAMILY &amp; GROUP TRAVEL</strong></div>
+      <div class="service-pill"><span>✈️</span><strong>AIRPORT TRANSFERS</strong></div>
+      <div class="service-pill"><span>🏢</span><strong>CORPORATE TRAVEL</strong></div>
+    </div>
+    <div class="poster-bottom-bar">
+      <span>— GUNA TOURS &amp; TRAVELS —</span> <em>Travel Together, Memories Forever</em> <span>—</span>
+    </div>
+  </section>
+
+  <!-- Bulk Booking Offers Strip -->
+  <section class="section offers-section" id="offers">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">EXCLUSIVE DISCOUNTS</span>
+        <h2>Bulk Booking &amp; Festive Tour Offers</h2>
+        <p>Planning a wedding convoy, corporate retreat, or all-India pilgrimage? Click any offer to apply it directly to your booking.</p>
+      </div>
+      <div class="offers-grid" id="offersGrid"></div>
+    </div>
+  </section>
+
+  <!-- Fleet Showcase with Sample Vehicle Images -->
+  <section class="section fleet-section" id="fleet">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">ALL-INDIA PERMIT FLEET</span>
+        <h2>Choose Your Royal Ride</h2>
+        <p>Sanitized, GPS-tracked vehicles with uniformed Pan-India highway chauffeurs.</p>
+      </div>
+      <div class="fleet-filter" id="fleetFilter">
+        <button class="filter-chip active" data-cat="all">All Vehicles</button>
+        <button class="filter-chip" data-cat="sedan">Sedans</button>
+        <button class="filter-chip" data-cat="suv">SUV / Crysta</button>
+        <button class="filter-chip" data-cat="tempo">Tempo Traveller</button>
+        <button class="filter-chip" data-cat="bus">Volvo Coach</button>
+        <button class="filter-chip" data-cat="luxury">Executive VIP</button>
+      </div>
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </div>
+  </section>
+
+  <!-- Main Booking & Razorpay Payment Wizard -->
+  <section class="section booking-section" id="booking">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">INSTANT RESERVATION &amp; SECURE CHECKOUT</span>
+        <h2>Book Your Trip &amp; Complete Payment</h2>
+        <p>Strict bank, UPI, card, and COD validation ensures error-free Razorpay processing and instant Travels Email + SMS alerts.</p>
+      </div>
+
+      <div class="booking-layout">
+        <form id="bookingForm" class="booking-card" novalidate>
+          <!-- Step 1: Trip & Route Details -->
+          <div class="form-block">
+            <div class="block-title"><span class="step-num">1</span> Route &amp; Trip Details (All India)</div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="tripType">Trip Type *</label>
+                <select id="tripType" name="trip_type">
+                  <option value="outstation">All-India Outstation</option>
+                  <option value="bulk">Bulk / Wedding / Corporate Fleet</option>
+                  <option value="package">All-India Tour Package</option>
+                  <option value="local">Local City / One-Day Trip</option>
+                  <option value="airport">Airport / Railway Transfer</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vehicleSelect">Select Vehicle *</label>
+                <select id="vehicleSelect" name="vehicle_id"></select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="pickupState">Pickup State *</label>
+                <select id="pickupState" name="pickup_state"></select>
+              </div>
+              <div class="field">
+                <label for="pickupCity">Pickup City *</label>
+                <input type="text" id="pickupCity" name="pickup_city" placeholder="e.g. Chennai, Bengaluru, Mumbai" value="Chennai" />
+                <small class="err-msg" data-err="pickup_city"></small>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="pickupAddress">Full Pickup Address &amp; Landmark *</label>
+              <input type="text" id="pickupAddress" name="pickup_address" placeholder="Door No, Street, Area, Landmark" />
+              <small class="err-msg" data-err="pickup_address"></small>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="dropState">Destination State *</label>
+                <select id="dropState" name="drop_state"></select>
+              </div>
+              <div class="field">
+                <label for="dropCity">Destination City *</label>
+                <input type="text" id="dropCity" name="drop_city" placeholder="e.g. Madurai, Goa, Delhi, Jaipur" value="Madurai" />
+                <small class="err-msg" data-err="drop_city"></small>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <div class="field">
+                <label for="pickupDate">Pickup Date *</label>
+                <input type="date" id="pickupDate" name="pickup_date" />
+                <small class="err-msg" data-err="pickup_date"></small>
+              </div>
+              <div class="field">
+                <label for="returnDate">Return Date *</label>
+                <input type="date" id="returnDate" name="return_date" />
+                <small class="err-msg" data-err="return_date"></small>
+              </div>
+              <div class="field">
+                <label for="vehicleCount">Vehicles</label>
+                <input type="number" id="vehicleCount" name="vehicle_count" min="1" max="50" value="1" />
+              </div>
+              <div class="field">
+                <label for="passengers">Passengers</label>
+                <input type="number" id="passengers" name="passengers" min="1" max="500" value="4" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="estimatedKm">Estimated Total Distance (km)</label>
+                <input type="number" id="estimatedKm" name="estimated_km" min="100" max="20000" step="50" value="450" />
+              </div>
+              <div class="field">
+                <label for="promoCode">Bulk / Promo Code</label>
+                <div class="promo-input-row">
+                  <input type="text" id="promoCode" name="promo_code" placeholder="e.g. GUNABULK20" />
+                  <button type="button" id="applyPromoBtn" class="btn btn-navy-sm">Apply</button>
+                </div>
+                <small class="promo-status" id="promoStatus"></small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Customer Contact Details, WhatsApp & KYC/GST -->
+          <div class="form-block">
+            <div class="block-title" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <span><span class="step-num">2</span> Customer Contact, WhatsApp &amp; KYC / GST Details</span>
+              <a href="/my-bookings/" id="customerAuthBanner" style="font-size:0.78rem;color:var(--navy-700);font-weight:700;text-decoration:none;">
+                👤 Login / Save to My Bookings →
+              </a>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="customerName">Full Name *</label>
+                <input type="text" id="customerName" name="customer_name" placeholder="Enter your full name" />
+                <small class="err-msg" data-err="customer_name"></small>
+              </div>
+              <div class="field">
+                <label for="customerEmail">Email Address *</label>
+                <input type="email" id="customerEmail" name="customer_email" placeholder="you@example.com" />
+                <small class="err-msg" data-err="customer_email"></small>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="customerPhone">Mobile Number (+91) *</label>
+                <input type="tel" id="customerPhone" name="customer_phone" maxlength="10" placeholder="10-digit mobile" />
+                <small class="err-msg" data-err="customer_phone"></small>
+              </div>
+              <div class="field">
+                <label for="customerWhatsapp">WhatsApp Number (+91) *</label>
+                <div class="promo-input-row">
+                  <input type="tel" id="customerWhatsapp" name="customer_whatsapp" maxlength="10" placeholder="10-digit WhatsApp number" />
+                  <button type="button" id="sameWhatsappBtn" class="btn btn-navy-sm">Same</button>
+                </div>
+                <small class="err-msg" data-err="customer_whatsapp"></small>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label for="kycIdType">Aadhaar / PAN KYC (Optional)</label>
+                <select id="kycIdType" name="kyc_id_type">
+                  <option value="">Not Provided / Optional</option>
+                  <option value="Aadhaar">Aadhaar Card (12 Digits)</option>
+                  <option value="PAN">PAN Card (10 Characters)</option>
+                </select>
+                <small class="err-msg" data-err="kyc_id_type"></small>
+              </div>
+              <div class="field">
+                <label for="kycIdNumber" id="lblKycIdNumber">Aadhaar / PAN Number</label>
+                <input type="text" id="kycIdNumber" name="kyc_id_number" placeholder="Select Aadhaar or PAN first" style="text-transform:uppercase;" />
+                <small class="err-msg" data-err="kyc_id_number"></small>
+              </div>
+              <div class="field">
+                <label for="gstNumber">Company GSTIN (Optional Invoice)</label>
+                <input type="text" id="gstNumber" name="gst_number" maxlength="15" placeholder="e.g. 33AABCU9603R1ZM" style="text-transform:uppercase;" />
+                <small class="err-msg" data-err="gst_number"></small>
+              </div>
+            </div>
+            <div class="field">
+              <label for="specialRequests">Special Requests (Optional)</label>
+              <input type="text" id="specialRequests" name="special_requests" placeholder="Child seat, wheelchair space, extra luggage carrier, etc." />
+            </div>
+          </div>
+
+          <!-- Step 3: Payment Mode Selection & Strict Interactive Validation Screen -->
+          <div class="form-block">
+            <div class="block-title"><span class="step-num">3</span> Select Payment Method (Validated Razorpay &amp; COD)</div>
+            <div class="payment-tabs" id="paymentTabs">
+              <button type="button" class="pay-tab active" data-method="netbanking">
+                <span class="tab-icon">🏦</span>
+                <strong>Net Banking</strong>
+                <small>HDFC, ICICI, SBI &amp; 14+ Banks</small>
+              </button>
+              <button type="button" class="pay-tab" data-method="upi">
+                <span class="tab-icon">📲</span>
+                <strong>UPI Pay</strong>
+                <small>PhonePe, GPay, Paytm</small>
+              </button>
+              <button type="button" class="pay-tab" data-method="card">
+                <span class="tab-icon">💳</span>
+                <strong>Credit / Debit Card</strong>
+                <small>Visa, Mastercard, RuPay</small>
+              </button>
+              <button type="button" class="pay-tab" data-method="cod">
+                <span class="tab-icon">💵</span>
+                <strong>Cash on Delivery</strong>
+                <small>Pay Driver at Pickup</small>
+              </button>
+            </div>
+
+            <!-- SCREEN A: NET BANKING -->
+            <div class="payment-screen active" id="screen-netbanking">
+              <div class="screen-banner">
+                <strong>Razorpay Indian NetBanking Verification</strong>
+                <span>Select your Indian bank below to load its dedicated banking verification screen. All fields must be valid before Razorpay proceeds.</span>
+              </div>
+              <div class="field">
+                <label for="bankSearch">Choose Your Indian Bank *</label>
+                <input type="text" id="bankSearch" placeholder="Search bank (e.g. HDFC, ICICI, SBI, Axis, Kotak, Canara)..." />
+              </div>
+              <div class="bank-grid" id="bankGrid"></div>
+
+              <div class="bank-auth-panel" id="bankAuthPanel">
+                <div class="bank-auth-header">
+                  <div>
+                    <span class="bank-badge" id="selectedBankBadge">HDFC</span>
+                    <strong id="selectedBankName">HDFC Bank NetBanking</strong>
+                  </div>
+                  <span class="ifsc-hint-pill" id="selectedBankIfscPrefix">IFSC Prefix: HDFC0...</span>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="bankCustomerId" id="lblBankCustomerId">Customer ID *</label>
+                    <input type="text" id="bankCustomerId" placeholder="Enter Customer / User ID" autocomplete="off" />
+                    <small class="err-msg" data-err="bank_customer_id"></small>
+                  </div>
+                  <div class="field">
+                    <label for="accountHolderName">Account Holder Name *</label>
+                    <input type="text" id="accountHolderName" placeholder="As per bank passbook" autocomplete="off" />
+                    <small class="err-msg" data-err="account_holder_name"></small>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="accountNumber" id="lblAccountNumber">Bank Account Number *</label>
+                    <input type="text" id="accountNumber" placeholder="Enter exact account number" autocomplete="off" />
+                    <small class="err-msg" data-err="account_number"></small>
+                  </div>
+                  <div class="field">
+                    <label for="ifscCode">Branch IFSC Code *</label>
+                    <input type="text" id="ifscCode" maxlength="11" placeholder="e.g. HDFC0000123" style="text-transform:uppercase;" autocomplete="off" />
+                    <small class="err-msg" data-err="ifsc_code"></small>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="bankPassword" id="lblBankPassword">NetBanking Password / PIN *</label>
+                    <input type="password" id="bankPassword" placeholder="Min 6 characters" autocomplete="new-password" />
+                    <small class="err-msg" data-err="bank_password"></small>
+                  </div>
+                  <div class="field">
+                    <label for="bankMobile">Bank-Registered Mobile (+91) *</label>
+                    <input type="tel" id="bankMobile" maxlength="10" placeholder="10-digit mobile linked to bank" />
+                    <small class="err-msg" data-err="bank_mobile"></small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCREEN B: UPI (PhonePe / GPay / Paytm / BHIM) -->
+            <div class="payment-screen" id="screen-upi">
+              <div class="screen-banner">
+                <strong>Razorpay Instant UPI Checkout</strong>
+                <span>Select PhonePe, Google Pay (GPay), or Paytm, enter your registered mobile number &amp; UPI ID, verify the payable amount, and click OK to pay via Razorpay.</span>
+              </div>
+              <div class="upi-app-grid" id="upiAppGrid"></div>
+              <div class="upi-form-panel">
+                <div class="upi-amount-box">
+                  <span>Payable via <strong id="selectedUpiName">PhonePe</strong></span>
+                  <strong class="upi-big-amt" id="upiPayAmount">₹0.00</strong>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="upiPhone">Registered Phone Number (+91) *</label>
+                    <input type="tel" id="upiPhone" maxlength="10" placeholder="10-digit PhonePe / GPay mobile" />
+                    <small class="err-msg" data-err="upi_phone"></small>
+                  </div>
+                  <div class="field">
+                    <label for="upiId">UPI ID / VPA *</label>
+                    <div class="promo-input-row">
+                      <input type="text" id="upiId" placeholder="e.g. 9876543210@ybl" />
+                      <button type="button" id="autoFillUpiBtn" class="btn btn-navy-sm">Auto-Fill</button>
+                    </div>
+                    <small class="err-msg" data-err="upi_id"></small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCREEN C: CREDIT / DEBIT CARD -->
+            <div class="payment-screen" id="screen-card">
+              <div class="screen-banner">
+                <strong>Razorpay Card Payment (Luhn &amp; 3DS Validated)</strong>
+                <span>Supports Visa, Mastercard, RuPay, and American Express Debit/Credit Cards.</span>
+              </div>
+              <div class="card-preview-box">
+                <div class="luxury-card-visual">
+                  <div class="card-top-row">
+                    <span>GUNA NAVY PAY</span>
+                    <span id="cardNetworkBadge">CARD</span>
+                  </div>
+                  <div class="card-number-display" id="cardNumberPreview">•••• •••• •••• ••••</div>
+                  <div class="card-bottom-row">
+                    <div>
+                      <small>CARD HOLDER</small>
+                      <div id="cardHolderPreview">YOUR NAME</div>
+                    </div>
+                    <div>
+                      <small>EXPIRES</small>
+                      <div id="cardExpiryPreview">MM/YY</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-inputs-col">
+                  <div class="field">
+                    <label for="cardNumber">Card Number *</label>
+                    <input type="text" id="cardNumber" maxlength="23" placeholder="16-digit card number" autocomplete="cc-number" />
+                    <small class="err-msg" data-err="card_number"></small>
+                  </div>
+                  <div class="field">
+                    <label for="cardHolder">Cardholder Name *</label>
+                    <input type="text" id="cardHolder" placeholder="Name printed on card" autocomplete="cc-name" />
+                    <small class="err-msg" data-err="card_holder"></small>
+                  </div>
+                  <div class="grid-2">
+                    <div class="field">
+                      <label for="cardExpiry">Expiry (MM/YY) *</label>
+                      <input type="text" id="cardExpiry" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp" />
+                      <small class="err-msg" data-err="card_expiry"></small>
+                    </div>
+                    <div class="field">
+                      <label for="cardCvv">CVV / CVC *</label>
+                      <input type="password" id="cardCvv" maxlength="4" placeholder="3 or 4 digits" autocomplete="cc-csc" />
+                      <small class="err-msg" data-err="card_cvv"></small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCREEN D: CASH ON DELIVERY (COD) -->
+            <div class="payment-screen" id="screen-cod">
+              <div class="screen-banner">
+                <strong>Cash on Delivery (Pay at Trip Pickup)</strong>
+                <span>Complete mandatory pickup &amp; ID verification below to lock your vehicle under Cash on Delivery.</span>
+              </div>
+              <div class="field">
+                <label for="codAddress">COD Verified Pickup Door No, Street &amp; Landmark *</label>
+                <div class="promo-input-row">
+                  <input type="text" id="codAddress" placeholder="Exact location for chauffeur handover & cash collection" />
+                  <button type="button" id="sameCodAddrBtn" class="btn btn-navy-sm">Same</button>
+                </div>
+                <small class="err-msg" data-err="cod_address"></small>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="codIdType">Govt ID Proof Type *</label>
+                  <select id="codIdType">
+                    <option value="Aadhaar Last 4">Aadhaar Last 4</option>
+                    <option value="Driving License">Driving License</option>
+                    <option value="Passport">Passport</option>
+                    <option value="Voter ID">Voter ID</option>
+                  </select>
+                  <small class="err-msg" data-err="cod_id_type"></small>
+                </div>
+                <div class="field">
+                  <label for="codIdNumber">ID Number / Last 4 Digits *</label>
+                  <input type="text" id="codIdNumber" placeholder="e.g. 4829 or DL14..." />
+                  <small class="err-msg" data-err="cod_id_number"></small>
+                </div>
+                <div class="field">
+                  <label for="codAltPhone">Alternate Mobile (+91) *</label>
+                  <input type="tel" id="codAltPhone" maxlength="10" placeholder="10-digit backup number" />
+                  <small class="err-msg" data-err="cod_alt_phone"></small>
+                </div>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="codConfirmed" />
+                <span>I confirm to pay the full fare of <strong id="codAmountText">₹0.00</strong> in cash/UPI directly to the Guna Tour &amp; Travels driver at pickup.</span>
+              </label>
+              <small class="err-msg" data-err="cod_confirmed"></small>
+            </div>
+
+            <!-- Validation Gate -->
+            <div class="validation-gate" id="validationGate">
+              <div class="gate-status" id="gateStatusText">Fill all required trip &amp; payment fields to unlock booking.</div>
+              <button type="submit" id="submitBookingBtn" class="btn btn-white btn-lg" disabled>
+                Proceed to Razorpay Checkout →
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Right: Live Sticky Fare Summary & Travels Alert Box -->
+        <aside class="summary-sidebar">
+          <div class="summary-card">
+            <div class="summary-header">
+              <span>LIVE FARE ESTIMATE</span>
+              <strong id="summaryVehicleName">Select Vehicle</strong>
+            </div>
+            <div class="summary-rows">
+              <div><span>Duration</span><strong id="sumDays">1 Day</strong></div>
+              <div><span>Billable Distance</span><strong id="sumKm">300 km</strong></div>
+              <div><span>Base Fleet &amp; Driver</span><strong id="sumBase">₹0.00</strong></div>
+              <div class="discount-row"><span>Bulk / Promo Savings</span><strong id="sumDiscount">- ₹0.00</strong></div>
+              <div><span>GST (5%)</span><strong id="sumGst">₹0.00</strong></div>
+              <div class="total-row"><span>Total Payable</span><strong id="sumTotal">₹0.00</strong></div>
+            </div>
+            <div class="alert-info-box">
+              <strong>🔔 Instant Travels Notification</strong>
+              <p>On submission and payment completion, Email &amp; SMS alerts are automatically sent to:</p>
+              <small>📧 {{ travels_email }}<br/>📱 {{ travels_phone }}</small>
+            </div>
+          </div>
+
+          <div class="summary-card notifications-card">
+            <div class="summary-header">
+              <span>RECENT TRAVELS ALERTS</span>
+              <button type="button" class="refresh-mini-btn" id="refreshNotifBtn">↻ Refresh</button>
+            </div>
+            <div id="notifFeedList" class="notif-feed-list">
+              <p class="muted-text">Submit a booking to see live Email &amp; SMS dispatch logs here.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- All-India Tour Packages -->
+  <section class="section packages-section" id="packages">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">CURATED INDIA CIRCUITS</span>
+        <h2>Popular All-India Tour Packages</h2>
+        <p>Click any signature package to pre-fill your booking itinerary.</p>
+      </div>
+      <div class="packages-grid" id="packagesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews + Video Upload -->
+  <section class="section reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">VERIFIED TRAVELER STORIES</span>
+        <h2>Customer Reviews &amp; Journey Videos</h2>
+        <p>Watch real customer journey videos and share your own experience by uploading a video or written review.</p>
+      </div>
+      <div class="reviews-layout">
+        <div class="reviews-list" id="reviewsList"></div>
+        <form id="reviewForm" class="review-upload-card" enctype="multipart/form-data">
+          <h3>Share Your Review / Upload Video</h3>
+          <div class="field">
+            <label for="revName">Your Name *</label>
+            <input type="text" id="revName" name="customer_name" required placeholder="e.g. Arun Kumar" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="revCity">Your City *</label>
+              <input type="text" id="revCity" name="city" required placeholder="e.g. Coimbatore" />
+            </div>
+            <div class="field">
+              <label for="revRating">Rating *</label>
+              <select id="revRating" name="rating">
+                <option value="5">★★★★★ (5/5)</option>
+                <option value="4">★★★★☆ (4/5)</option>
+                <option value="3">★★★☆☆ (3/5)</option>
+                <option value="2">★★☆☆☆ (2/5)</option>
+                <option value="1">★☆☆☆☆ (1/5)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="revRoute">Route Taken</label>
+            <input type="text" id="revRoute" name="route_taken" placeholder="e.g. Chennai → Tirupati → Pondicherry" />
+          </div>
+          <div class="field">
+            <label for="revTitle">Review Headline *</label>
+            <input type="text" id="revTitle" name="title" required placeholder="Memorable family trip!" />
+          </div>
+          <div class="field">
+            <label for="revComment">Your Experience *</label>
+            <textarea id="revComment" name="comment" rows="3" required placeholder="Tell us about driver punctuality, vehicle comfort & booking..."></textarea>
+          </div>
+          <div class="field">
+            <label for="revVideo">Upload Review Video (MP4 / WebM / MOV, max 55MB)</label>
+            <input type="file" id="revVideo" name="video" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" />
+            <video id="revVideoPreview" controls style="display:none; width:100%; margin-top:8px; border-radius:10px; max-height:180px;"></video>
+          </div>
+          <button type="submit" class="btn btn-navy" style="width:100%;">Post Review &amp; Video ✦</button>
+          <small id="revStatus" class="promo-status"></small>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile App Download Section -->
+  <section class="section app-section" id="app-download">
+    <div class="container app-grid">
+      <div class="app-copy">
+        <span class="eyebrow">GUNA MOBILE APP (REACT NATIVE)</span>
+        <h2>Download the Guna Tour &amp; Travels App</h2>
+        <p>
+          Book All-India trips on the go, unlock exclusive app-only bulk wedding &amp; group discounts,
+          upload travel review videos directly from your gallery, and pay via Razorpay NetBanking, PhonePe, GPay, Card, or COD.
+        </p>
+        <ul class="app-features">
+          <li>✓ Full Indian Bank NetBanking &amp; Instant PhonePe/GPay UPI</li>
+          <li>✓ Real Vehicle Photos &amp; Live Fare Calculator with Bulk Discounts</li>
+          <li>✓ Instant Booking Receipt + Travels SMS &amp; Email Alerts</li>
+          <li>✓ Built with React Native for Android &amp; iOS</li>
+        </ul>
+        <div class="app-buttons">
+          <a href="{{ apk_download_url }}" class="btn btn-white">⬇ Download Android App (APK / Setup)</a>
+          <button type="button" class="btn btn-navy-outline" id="showQrGuideBtn">📱 How to Run Mobile App</button>
+        </div>
+      </div>
+      <div class="app-visual">
+        <img src="{% static 'images/app-mockup.jpg' %}" alt="Guna Tour & Travels Mobile App" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-name">{{ travels_name }}</div>
+        <p>Travel Together, Memories Forever • Navy Blue, Black &amp; White All-India Edition</p>
+      </div>
+      <div>
+        <strong>Travels Dispatch Desk</strong>
+        <p>Email: {{ travels_email }} | Phone: {{ travels_phone }}</p>
+      </div>
+      <div>
+        <strong>Payments Secured By</strong>
+        <p>Razorpay (NetBanking • UPI • Cards) &amp; Verified COD</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Razorpay Gateway Modal -->
+  <div class="modal-backdrop" id="razorpayModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="rzp-badge">RAZORPAY SECURE CHECKOUT</span>
+          <h3 id="rzpModalTitle">Authorize Payment</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeRzpModal">✕</button>
+      </div>
+      <div class="modal-body" id="rzpModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Booking Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="rzp-badge" style="background:#166534;color:#fff;">BOOKING CONFIRMED</span>
+          <h3 id="receiptTitle">Reservation Receipt</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeReceiptModal">✕</button>
+      </div>
+      <div class="modal-body" id="receiptBody"></div>
+    </div>
+  </div>
+
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

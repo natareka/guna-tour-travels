@@ -1,0 +1,30 @@
+# Secrets & Environment Variables (NEVER upload to GitHub)
+.env
+backend/.env
+*.env.local
+
+# Python / Django
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+backend/db.sqlite3
+backend/staticfiles/
+backend/media/
+
+# Node / React Native / Expo
+node_modules/
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Compiled Mobile APK (70MB+ binary - keep local or upload via GitHub Releases)
+*.apk
+*.aab

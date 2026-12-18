@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Guna Tour & Travels",
+    "slug": "guna-tour-travels",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "backgroundColor": "#040b18"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.gunatourtravels.app"
+    },
+    "android": {
+      "package": "com.gunatourtravels.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#081733"
+      },
+      "permissions": [
+        "READ_EXTERNAL_STORAGE",
+        "READ_MEDIA_VIDEO"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e177f06d-b220-4163-a593-24f59ba71919"
+      }
+    }
+  }
+}
