@@ -74,18 +74,99 @@ h1, h2, h3, .brand-name {
   gap: 12px;
   text-decoration: none;
 }
-.brand-crest {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--white);
-  color: var(--navy-900);
+/* Murugan with Vel Dual-Colour Bling Logo */
+.murugan-bling-logo {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  padding: 3px;
   display: grid;
   place-items: center;
-  font-family: 'Cinzel', serif;
+  flex-shrink: 0;
+  animation: muruganDualGlow 2.2s ease-in-out infinite alternate;
+}
+.murugan-bling-logo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: conic-gradient(from 0deg, #facc15, #ffffff, #60a5fa, #f59e0b, #ffffff, #facc15);
+  animation: muruganRingSpin 3.6s linear infinite;
+}
+.murugan-bling-logo img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid var(--navy-950);
+  display: block;
+}
+.bling-sparkle {
+  position: absolute;
+  z-index: 3;
+  font-size: 0.72rem;
+  line-height: 1;
+  pointer-events: none;
+  animation: sparkleTwinkle 1.4s ease-in-out infinite alternate;
+}
+.bling-sparkle.s1 {
+  top: -4px;
+  right: -3px;
+  color: #facc15;
+  text-shadow: 0 0 8px #facc15, 0 0 14px #ffffff;
+}
+.bling-sparkle.s2 {
+  bottom: -3px;
+  left: -4px;
+  color: #ffffff;
+  text-shadow: 0 0 8px #60a5fa, 0 0 14px #ffffff;
+  animation-delay: 0.7s;
+}
+@keyframes muruganRingSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes muruganDualGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.85), 0 0 20px rgba(245, 158, 11, 0.45);
+    transform: scale(1);
+  }
+  100% {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.95), 0 0 24px rgba(96, 165, 250, 0.75);
+    transform: scale(1.04);
+  }
+}
+@keyframes sparkleTwinkle {
+  0% { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
+  100% { opacity: 1; transform: scale(1.2) rotate(25deg); }
+}
+
+/* EN / Tamil Dual Language Toggle */
+.lang-switcher {
+  display: inline-flex;
+  background: var(--black-950);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.lang-btn {
+  background: transparent;
+  color: #cbd5e1;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.76rem;
   font-weight: 800;
-  font-size: 1.45rem;
-  border: 2px solid var(--navy-600);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.lang-btn.active {
+  background: var(--white);
+  color: var(--navy-950);
 }
 .brand-name {
   color: var(--white);
@@ -142,17 +223,162 @@ h1, h2, h3, .brand-name {
 .hero-bg {
   position: absolute;
   inset: 0;
+  overflow: hidden;
 }
-.hero-bg img {
+.hero-bg-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.15s ease-in-out;
+  z-index: 0;
+}
+.hero-bg-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+.hero-bg-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: right center;
+  transform: scale(1.0);
+}
+.hero-bg-slide.active img {
+  animation: kenBurnsHero 12s ease-in-out infinite alternate;
+}
+@keyframes kenBurnsHero {
+  0% { transform: scale(1.0) translate3d(0, 0, 0); }
+  100% { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
 }
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(95deg, rgba(4, 11, 24, 0.96) 18%, rgba(8, 23, 51, 0.78) 52%, rgba(5, 7, 11, 0.45) 100%);
+  z-index: 2;
+  background: linear-gradient(95deg, rgba(4, 11, 24, 0.96) 18%, rgba(8, 23, 51, 0.78) 54%, rgba(5, 7, 11, 0.45) 100%);
+}
+
+/* Seasonal Animated Spotlight Carousel Card */
+.seasonal-spotlight-card {
+  background: rgba(5, 7, 11, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+  margin-bottom: 10px;
+}
+.seasonal-card-media {
+  position: relative;
+  height: 165px;
+  overflow: hidden;
+  background: var(--navy-950);
+}
+.seasonal-thumb-anim {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurnsHero 9s ease-in-out infinite alternate;
+}
+.seasonal-media-grad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 11, 24, 0.25) 0%, rgba(4, 11, 24, 0.85) 100%);
+}
+.seasonal-month-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(4, 11, 24, 0.9);
+  color: #facc15;
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.seasonal-offer-sticker {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  background: linear-gradient(90deg, #facc15, #fef08a);
+  color: var(--navy-950);
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.seasonal-card-body {
+  padding: 14px 16px;
+}
+.seasonal-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.eyebrow-sm {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #93c5fd;
+}
+.carousel-nav-btns {
+  display: flex;
+  gap: 6px;
+}
+.car-arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: var(--navy-900);
+  color: var(--white);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.seasonal-card-body h4 {
+  margin: 0 0 5px;
+  color: var(--white);
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+.seasonal-card-body p {
+  margin: 0 0 10px;
+  color: #cbd5e1;
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+.seasonal-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-sm {
+  padding: 8px 14px !important;
+  font-size: 0.78rem !important;
+}
+.seasonal-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  justify-content: center;
+}
+.season-dot {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.season-dot.active {
+  background: var(--white);
+  border-color: #facc15;
+  transform: scale(1.08);
 }
 .poster-shield {
   position: absolute;

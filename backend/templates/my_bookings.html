@@ -24,35 +24,45 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="/" class="brand">
-        <div class="brand-crest">G</div>
+        <div class="murugan-bling-logo" title="Guna Tour & Travels — Murugan Vel Blessing">
+          <img src="{% static 'images/murugan-vel-logo.jpg' %}" alt="Lord Murugan with Vel Logo" />
+          <span class="bling-sparkle s1">✦</span>
+          <span class="bling-sparkle s2">✦</span>
+        </div>
         <div>
           <div class="brand-name">{{ travels_name }}</div>
-          <div class="brand-sub">CUSTOMER LOGIN &amp; MY BOOKINGS</div>
+          <div class="brand-sub" data-i18n="brand_sub">CUSTOMER LOGIN &amp; MY BOOKINGS</div>
         </div>
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="/">← Back to Home &amp; Book Vehicle</a>
-        <a href="/#offers">Bulk Offers</a>
-        <a href="/#reviews">Video Reviews</a>
+        <a href="/" data-i18n="nav_back_home">← Back to Home &amp; Book Vehicle</a>
+        <a href="/#offers" data-i18n="nav_offers">Bulk Offers</a>
+        <a href="/#reviews" data-i18n="nav_reviews">Video Reviews</a>
       </nav>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang-btn="en">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ta">தமிழ்</button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
     </div>
   </header>
 
   <section class="section" style="min-height:76vh;">
     <div class="container">
       <div class="section-header" style="margin-bottom:28px;">
-        <span class="eyebrow">CUSTOMER ACCOUNT &amp; BOOKING TRACKER</span>
-        <h2>Customer Login &amp; My Bookings</h2>
-        <p>Sign in with your Email or 10-digit Mobile to view all your trips, GST/KYC details, and complete pending Razorpay payments.</p>
+        <span class="eyebrow" data-i18n="portal_eyebrow">CUSTOMER ACCOUNT &amp; BOOKING TRACKER</span>
+        <h2 data-i18n="portal_title">Customer Login &amp; My Bookings</h2>
+        <p data-i18n="portal_desc">Sign in with your Email or 10-digit Mobile to view all your trips, GST/KYC details, and complete pending Razorpay payments.</p>
       </div>
 
       <!-- Logged-out View: Login / Register + Guest Quick Lookup -->
       <div id="guestPortalView" class="grid-2" style="gap:24px;align-items:start;">
         <div class="booking-card">
           <div style="display:flex;gap:8px;margin-bottom:16px;">
-            <button type="button" class="filter-chip active" id="tabLoginBtn">Customer Login</button>
-            <button type="button" class="filter-chip" id="tabRegisterBtn">Create Account</button>
+            <button type="button" class="filter-chip active" id="tabLoginBtn" data-i18n="portal_tab_login">Customer Login</button>
+            <button type="button" class="filter-chip" id="tabRegisterBtn" data-i18n="portal_tab_reg">Create Account</button>
           </div>
 
           <form id="loginForm">
@@ -109,7 +119,7 @@
         </div>
 
         <div class="booking-card">
-          <div class="block-title"><span class="step-num">🔍</span> Quick Track Booking (Guest)</div>
+          <div class="block-title"><span class="step-num">🔍</span> <span data-i18n="portal_track_title">Quick Track Booking (Guest)</span></div>
           <p class="muted-text" style="margin-top:0;">Booked without an account? Enter your Booking Reference &amp; Mobile Number to check status or complete Razorpay payment.</p>
           <form id="lookupForm">
             <div class="field">
@@ -160,6 +170,7 @@
     </div>
   </div>
 
+  <script src="{% static 'js/i18n_carousel.js' %}"></script>
   <script src="{% static 'js/my_bookings.js' %}"></script>
 </body>
 </html>

@@ -34,6 +34,8 @@ class GunaTravelsEndToEndTests(TestCase):
         home_res = self.client.get('/')
         self.assertEqual(home_res.status_code, 200)
         self.assertContains(home_res, 'Guna Tour &amp; Travels')
+        self.assertContains(home_res, 'murugan-vel-logo.jpg')
+        self.assertContains(home_res, 'season-devotional.jpg')
         self.assertContains(home_res, 'hero-banner.jpg')
         self.assertContains(home_res, 'app-mockup.jpg')
 
@@ -45,7 +47,8 @@ class GunaTravelsEndToEndTests(TestCase):
         self.assertIn('ICIC', bank_codes)
         self.assertIn('SBIN', bank_codes)
         self.assertGreaterEqual(len(data['vehicles']), 6)
-        self.assertGreaterEqual(len(data['bulk_offers']), 4)
+        self.assertGreaterEqual(len(data['bulk_offers']), 6)
+        self.assertEqual(len(data.get('seasonal_campaigns', [])), 4)
 
         dl_res = self.client.get('/api/app/download/')
         self.assertEqual(dl_res.status_code, 200)

@@ -239,6 +239,73 @@ def api_bootstrap(request):
         or (settings.SMS_PROVIDER == 'twilio' and bool(settings.TWILIO_ACCOUNT_SID and settings.TWILIO_AUTH_TOKEN))
     )
 
+    current_month = date.today().month
+    seasonal_campaigns = [
+        {
+            'slug': 'devotional',
+            'months': [11, 12, 1],
+            'image': '/static/images/season-devotional.jpg',
+            'promo_code': 'YATRA18',
+            'trip_type': 'package',
+            'badge_en': '🙏 NOV – JAN DEVOTIONAL SEASON',
+            'badge_ta': '🙏 கார்த்திகை – தை ஆன்மீக யாத்திரை காலம்',
+            'title_en': 'Sabarimala Ayyappan, Om Sakthi & All-India Temple Yatra',
+            'title_ta': 'சபரிமலை ஐயப்பன், ஓம் சக்தி & ஆன்மீக கோவில் யாத்திரை சிறப்பு',
+            'subtitle_en': 'Special AC Tempo Travellers & Buses for Ayyappan Temple, Melmaruvathur Om Sakthi, Palani, Tiruchendur & Rameswaram yatras.',
+            'subtitle_ta': 'சபரிமலை ஐயப்பன், மேல்மருவத்தூர் ஓம் சக்தி, பழனி, திருச்செந்தூர் & ராமேஸ்வரம் ஆன்மீக பயணங்களுக்கு AC டெம்போ & பஸ்கள்.',
+            'offer_en': '18% OFF Temple Yatra • Code: YATRA18',
+            'offer_ta': 'கோவில் யாத்திரைக்கு 18% தள்ளுபடி • கோட்: YATRA18',
+        },
+        {
+            'slug': 'marriage',
+            'months': [2, 3, 8, 9],
+            'image': '/static/images/season-marriage.jpg',
+            'promo_code': 'GUNABULK20',
+            'trip_type': 'bulk',
+            'badge_en': '💍 FEB–MAR & AUG–SEP MARRIAGE SEASON',
+            'badge_ta': '💍 முகூர்த்த & திருமண வாகன சிறப்பு காலம்',
+            'title_en': 'Grand Wedding Fleet & Family Muhurtham Bulk Bookings',
+            'title_ta': 'திருமண & முகூர்த்த குடும்ப வாகன சிறப்பு தொகுப்பு',
+            'subtitle_en': 'Luxury white Innova Crystas, Tempo Travellers & 50-Seater Volvo Buses for wedding convoys, receptions & guest pickups.',
+            'subtitle_ta': 'திருமண விருந்தினர் அழைப்பு & குடும்ப விழாக்களுக்கு வெள்ளை இன்னோவா, டெம்போ & வால்வோ பஸ்கள்.',
+            'offer_en': 'FLAT 20% OFF Marriage Fleet (2+ Vehicles) • Code: GUNABULK20',
+            'offer_ta': 'திருமண வாகன குழுவிற்கு 20% தள்ளுபடி • கோட்: GUNABULK20',
+        },
+        {
+            'slug': 'school',
+            'months': [6, 10],
+            'image': '/static/images/season-school.jpg',
+            'promo_code': 'SCHOOL15',
+            'trip_type': 'bulk',
+            'badge_en': '🎓 SCHOOL & COLLEGE HOLIDAY TRIPS',
+            'badge_ta': '🎓 பள்ளி & கல்லூரி விடுமுறை சுற்றுலா காலம்',
+            'title_en': 'School Excursion, College IV & Study Tour Bus Packages',
+            'title_ta': 'பள்ளி & கல்லூரி விடுமுறை சுற்றுலா சிறப்பு பேருந்துகள்',
+            'subtitle_en': 'GPS-tracked 35–50 Seater AC coaches with experienced hill chauffeurs for Ooty, Mysuru, Kodaikanal & Wonderla trips.',
+            'subtitle_ta': 'ஊட்டி, மைசூர், கொடைக்கானல் & ஒன்டர்லா பள்ளி/கல்லூரி IV பயணங்களுக்கு GPS பாதுகாப்பான AC பஸ்கள்.',
+            'offer_en': '15% OFF School & College Trips • Code: SCHOOL15',
+            'offer_ta': 'பள்ளி/கல்லூரி சுற்றுலாவிற்கு 15% தள்ளுபடி • கோட்: SCHOOL15',
+        },
+        {
+            'slug': 'summer',
+            'months': [4, 5, 7],
+            'image': '/static/images/season-summer.jpg',
+            'promo_code': 'SUMMER12',
+            'trip_type': 'outstation',
+            'badge_en': '☀️ APR – MAY – JUL SUMMER TOUR SEASON',
+            'badge_ta': '☀️ கோடை விடுமுறை மலைவாசஸ்தல சுற்றுலா காலம்',
+            'title_en': 'Summer Vacation Hill Escapes — Ooty, Munnar, Coorg & Shimla',
+            'title_ta': 'கோடை விடுமுறை ஊட்டி, கொடைக்கானல் & மூணாறு குடும்ப சுற்றுலா',
+            'subtitle_en': 'Beat the summer heat with dual-AC SUVs & family coaches to Kodaikanal, Valparai, Wayanad, Kashmir & Manali.',
+            'subtitle_ta': 'கொடைக்கானல், வால்பாறை, வயநாடு & வட இந்திய மலைவாசஸ்தலங்களுக்கு சக்திவாய்ந்த AC குடும்ப வாகனங்கள்.',
+            'offer_en': '12% OFF Summer Family Tours • Code: SUMMER12',
+            'offer_ta': 'கோடை குடும்ப சுற்றுலாவிற்கு 12% தள்ளுபடி • கோட்: SUMMER12',
+        },
+    ]
+    for sc in seasonal_campaigns:
+        sc['is_current_month'] = current_month in sc['months']
+    seasonal_campaigns.sort(key=lambda s: 0 if s['is_current_month'] else 1)
+
     return Response({
         'travels_info': {
             'name': settings.TRAVELS_NAME,
@@ -246,7 +313,9 @@ def api_bootstrap(request):
             'phone': settings.TRAVELS_NOTIFICATION_PHONE,
             'coverage': 'All India (28 States & 8 Union Territories)',
             'apk_download_url': settings.ANDROID_APK_DOWNLOAD_URL,
+            'current_month': current_month,
         },
+        'seasonal_campaigns': seasonal_campaigns,
         'razorpay': {
             'live_configured': is_razorpay_live_configured(),
             'key_id': settings.RAZORPAY_KEY_ID or 'rzp_test_guna_sandbox',

@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Animated,
   Image,
   Modal,
   Platform,
@@ -19,6 +20,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as ImagePicker from 'expo-image-picker';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { API_BASE_URL } from './src/config';
+import { MOBILE_TRANSLATIONS, SEASONAL_SLIDES, getMonthOrderedSlides } from './src/i18n';
 import { COLORS } from './src/theme';
 import { detectCardNetwork, validateMobilePayment } from './src/validation';
 
@@ -41,13 +43,86 @@ const LOCAL_IMAGES = {
   tempo: require('./assets/images/vehicle-tempo.jpg'),
   bus: require('./assets/images/vehicle-volvo.jpg'),
   luxury: require('./assets/images/vehicle-sedan.jpg'),
+  muruganLogo: require('./assets/images/murugan-vel-logo.jpg'),
+  seasonDevotional: require('./assets/images/season-devotional.jpg'),
+  seasonMarriage: require('./assets/images/season-marriage.jpg'),
+  seasonSchool: require('./assets/images/season-school.jpg'),
+  seasonSummer: require('./assets/images/season-summer.jpg'),
 };
 
 export default function App() {
+  const [lang, setLang] = useState('en');
+  const [seasonIdx, setSeasonIdx] = useState(0);
   const [activeTab, setActiveTab] = useState('book');
   const [loading, setLoading] = useState(true);
   const [bootstrap, setBootstrap] = useState(null);
   const [serverError, setServerError] = useState('');
+
+  const blingAnim = useRef(new Animated.Value(0)).current;
+  const heroZoomAnim = useRef(new Animated.Value(0)).current;
+  const tr = MOBILE_TRANSLATIONS[lang] || MOBILE_TRANSLATIONS.en;
+
+  const seasonalSlides = useMemo(() => {
+    const serverSlides = bootstrap?.seasonal_campaigns;
+    if (Array.isArray(serverSlides) && serverSlides.length) {
+      const slugToKey = {
+        devotional: 'seasonDevotional',
+        marriage: 'seasonMarriage',
+        school: 'seasonSchool',
+        summer: 'seasonSummer',
+      };
+      return getMonthOrderedSlides(
+        serverSlides.map((s) => ({ ...s, imageKey: slugToKey[s.slug] || 'seasonDevotional' })),
+        bootstrap?.travels_info?.current_month
+      );
+    }
+    return getMonthOrderedSlides(SEASONAL_SLIDES);
+  }, [bootstrap]);
+
+  useEffect(() => {
+    const blingLoop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(blingAnim, { toValue: 1, duration: 1100, useNativeDriver: false }),
+        Animated.timing(blingAnim, { toValue: 0, duration: 1100, useNativeDriver: false }),
+      ])
+    );
+    const zoomLoop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(heroZoomAnim, { toValue: 1, duration: 4800, useNativeDriver: true }),
+        Animated.timing(heroZoomAnim, { toValue: 0, duration: 4800, useNativeDriver: true }),
+      ])
+    );
+    blingLoop.start();
+    zoomLoop.start();
+    return () => {
+      blingLoop.stop();
+      zoomLoop.stop();
+    };
+  }, [blingAnim, heroZoomAnim]);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setSeasonIdx((prev) => (prev + 1) % seasonalSlides.length);
+    }, 5500);
+    return () => clearInterval(id);
+  }, [seasonalSlides.length]);
+
+  const blingBorderColor = blingAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['#facc15', '#ffffff'],
+  });
+  const sparkleGoldOpacity = blingAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0.35, 1],
+  });
+  const sparkleWhiteOpacity = blingAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 0.35],
+  });
+  const heroScale = heroZoomAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 1.07],
+  });
 
   // Booking State
   const [selectedVehicleId, setSelectedVehicleId] = useState(null);
@@ -601,20 +676,67 @@ export default function App() {
     );
   }
 
+  const activeSeason = seasonalSlides[seasonIdx % seasonalSlides.length] || seasonalSlides[0];
+  const isTa = lang === 'ta';
+
+  function handleApplySeasonOffer(slide) {
+    if (!slide) return;
+    if (slide.promo_code) setPromoCode(slide.promo_code);
+    if (slide.trip_type) setTripType(slide.trip_type);
+    const code = (slide.promo_code || '').toUpperCase();
+    if (code === 'GUNABULK20') {
+      if (parseInt(vehicleCount || '1', 10) < 2) setVehicleCount('2');
+      if (parseInt(passengers || '1', 10) < 6) setPassengers('6');
+    } else if (code === 'YATRA18') {
+      if (parseInt(passengers || '1', 10) < 6) setPassengers('8');
+    } else if (code === 'SCHOOL15') {
+      if (parseInt(passengers || '1', 10) < 10) setPassengers('20');
+    }
+    Alert.alert(
+      isTa ? 'சலுகை சேர்க்கப்பட்டது!' : 'Seasonal Offer Applied!',
+      `${slide.promo_code} (${isTa ? slide.offer_ta : slide.offer_en})`
+    );
+  }
+
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar style="light" />
       <View style={styles.header}>
-        <Text style={styles.brandTitle}>GUNA TOURS & TRAVELS</Text>
-        <Text style={styles.brandSub}>SAFE • COMFORTABLE • RELIABLE • ALL OVER INDIA</Text>
+        <View style={styles.headerTopRow}>
+          <View style={styles.brandRow}>
+            <Animated.View style={[styles.muruganLogoWrap, { borderColor: blingBorderColor }]}>
+              <Image source={LOCAL_IMAGES.muruganLogo} style={styles.muruganLogoImg} resizeMode="cover" />
+              <Animated.Text style={[styles.blingStar, styles.blingStarTop, { opacity: sparkleGoldOpacity }]}>✦</Animated.Text>
+              <Animated.Text style={[styles.blingStar, styles.blingStarBottom, { opacity: sparkleWhiteOpacity }]}>✦</Animated.Text>
+            </Animated.View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.brandTitle}>GUNA TOURS &amp; TRAVELS</Text>
+              <Text style={styles.brandSub}>{tr.brandSub}</Text>
+            </View>
+          </View>
+          <View style={styles.langTogglePill}>
+            <TouchableOpacity
+              style={[styles.langPillBtn, lang === 'en' && styles.langPillBtnActive]}
+              onPress={() => setLang('en')}
+            >
+              <Text style={[styles.langPillTxt, lang === 'en' && styles.langPillTxtActive]}>EN</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.langPillBtn, lang === 'ta' && styles.langPillBtnActive]}
+              onPress={() => setLang('ta')}
+            >
+              <Text style={[styles.langPillTxt, lang === 'ta' && styles.langPillTxtActive]}>தமிழ்</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
       </View>
 
       <View style={styles.tabBar}>
         {[
-          { key: 'book', label: 'Book' },
-          { key: 'offers', label: 'Offers' },
-          { key: 'reviews', label: 'Reviews' },
-          { key: 'bookings', label: currentUser ? 'My Trips' : 'Login' },
+          { key: 'book', label: tr.tabBook },
+          { key: 'offers', label: tr.tabOffers },
+          { key: 'reviews', label: tr.tabReviews },
+          { key: 'bookings', label: currentUser ? tr.tabMyTrips : tr.tabLogin },
         ].map((t) => (
           <TouchableOpacity
             key={t.key}
@@ -640,11 +762,78 @@ export default function App() {
         )}
         {activeTab === 'book' && (
           <View>
+            {/* Seasonal Month-Aware Animated Carousel Card */}
+            {activeSeason && (
+              <View style={styles.seasonCard}>
+                <View style={styles.seasonMediaWrap}>
+                  <Animated.Image
+                    source={LOCAL_IMAGES[activeSeason.imageKey] || LOCAL_IMAGES.seasonDevotional}
+                    style={[styles.seasonImage, { transform: [{ scale: heroScale }] }]}
+                    resizeMode="cover"
+                  />
+                  <View style={styles.seasonBadgeFloat}>
+                    <Text style={styles.seasonBadgeFloatTxt}>
+                      {isTa ? activeSeason.badge_ta : activeSeason.badge_en}
+                    </Text>
+                  </View>
+                  <View style={styles.seasonOfferSticker}>
+                    <Text style={styles.seasonOfferStickerTxt}>
+                      ✨ {isTa ? activeSeason.offer_ta : activeSeason.offer_en}
+                    </Text>
+                  </View>
+                </View>
+                <View style={styles.seasonBody}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                    <Text style={styles.seasonEyebrow}>{tr.seasonTitle}</Text>
+                    <View style={{ flexDirection: 'row', gap: 6 }}>
+                      <TouchableOpacity
+                        style={styles.seasonArrowBtn}
+                        onPress={() => setSeasonIdx((prev) => (prev - 1 + seasonalSlides.length) % seasonalSlides.length)}
+                      >
+                        <Text style={styles.seasonArrowTxt}>‹</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={styles.seasonArrowBtn}
+                        onPress={() => setSeasonIdx((prev) => (prev + 1) % seasonalSlides.length)}
+                      >
+                        <Text style={styles.seasonArrowTxt}>›</Text>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                  <Text style={styles.seasonTitleText}>
+                    {isTa ? activeSeason.title_ta : activeSeason.title_en}
+                  </Text>
+                  <Text style={styles.seasonSubText}>
+                    {isTa ? activeSeason.subtitle_ta : activeSeason.subtitle_en}
+                  </Text>
+                  <TouchableOpacity
+                    style={styles.seasonApplyBtn}
+                    onPress={() => handleApplySeasonOffer(activeSeason)}
+                  >
+                    <Text style={styles.seasonApplyBtnTxt}>{tr.applySeasonBtn}</Text>
+                  </TouchableOpacity>
+                  <View style={styles.seasonDotsRow}>
+                    {seasonalSlides.map((s, idx) => (
+                      <TouchableOpacity
+                        key={s.slug}
+                        style={[styles.seasonDotBtn, idx === (seasonIdx % seasonalSlides.length) && styles.seasonDotBtnActive]}
+                        onPress={() => setSeasonIdx(idx)}
+                      >
+                        <Text style={{ fontSize: 12 }}>
+                          {s.slug === 'devotional' ? '🙏' : s.slug === 'marriage' ? '💍' : s.slug === 'school' ? '🎓' : '☀️'}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </View>
+              </View>
+            )}
+
             {/* Reference-Poster Style Hero Card (Navy Blue, Black & White) */}
             <View style={styles.heroCard}>
               <View style={styles.posterTopBar}>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.posterItalic}>Travel in Comfort, Arrive with Happiness</Text>
+                  <Text style={styles.posterItalic}>{tr.heroItalic}</Text>
                   <Text style={styles.posterBrandBig}>GUNA</Text>
                   <Text style={styles.posterBrandSub}>TOURS &amp; TRAVELS • ★ ★ ★</Text>
                 </View>
@@ -656,13 +845,13 @@ export default function App() {
                 </View>
               </View>
 
-              <Image source={LOCAL_IMAGES.hero} style={styles.heroImage} resizeMode="cover" />
+              <Image source={LOCAL_IMAGES[activeSeason?.imageKey] || LOCAL_IMAGES.hero} style={styles.heroImage} resizeMode="cover" />
 
               <View style={styles.heroOverlayBox}>
                 <View style={styles.respBanner}>
-                  <Text style={styles.respBannerText}>★ YOUR JOURNEY, OUR RESPONSIBILITY ★</Text>
+                  <Text style={styles.respBannerText}>{tr.heroResp}</Text>
                 </View>
-                <Text style={styles.memorableText}>We Make Every Journey Memorable!</Text>
+                <Text style={styles.memorableText}>{tr.heroMemorable}</Text>
 
                 <View style={styles.posterSplitRow}>
                   <View style={{ flex: 1, gap: 4 }}>
@@ -682,7 +871,7 @@ export default function App() {
               </View>
 
               <View style={styles.servicesWhiteBar}>
-                <Text style={styles.ourServicesHeader}>OUR SERVICES</Text>
+                <Text style={styles.ourServicesHeader}>{tr.ourServices}</Text>
                 <View style={styles.serviceMiniGrid}>
                   <Text style={styles.serviceMiniItem}>⛰️ Tour Packages</Text>
                   <Text style={styles.serviceMiniItem}>🛕 Pilgrimage</Text>
@@ -693,13 +882,13 @@ export default function App() {
                 </View>
               </View>
               <View style={styles.posterFooterStrip}>
-                <Text style={styles.posterFooterText}>GUNA TOURS &amp; TRAVELS — Travel Together, Memories Forever</Text>
+                <Text style={styles.posterFooterText}>{tr.footerQuote}</Text>
               </View>
             </View>
 
             {/* Vehicle Picker with Real Sample Vehicle Photos */}
             <View style={styles.card}>
-              <Text style={styles.cardTitle}>1. Select All-India Vehicle</Text>
+              <Text style={styles.cardTitle}>{tr.selectVehicleTitle}</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginVertical: 8 }}>
                 {(bootstrap?.vehicles || []).map((v) => {
                   const active = selectedVehicleId === v.id;
@@ -1373,13 +1562,105 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: COLORS.black950,
     paddingTop: Platform.OS === 'android' ? (RNStatusBar.currentHeight || 28) + 10 : 14,
-    paddingBottom: 14,
-    paddingHorizontal: 18,
+    paddingBottom: 12,
+    paddingHorizontal: 14,
     borderBottomWidth: 2,
     borderBottomColor: COLORS.white,
   },
-  brandTitle: { color: COLORS.white, fontSize: 18, fontWeight: '800', letterSpacing: 1 },
-  brandSub: { color: COLORS.accentBlue, fontSize: 10, letterSpacing: 1.2, marginTop: 2, fontWeight: '700' },
+  headerTopRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  brandRow: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  muruganLogoWrap: {
+    position: 'relative',
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 2.5,
+    padding: 2,
+    backgroundColor: COLORS.navy950,
+  },
+  muruganLogoImg: { width: '100%', height: '100%', borderRadius: 20 },
+  blingStar: { position: 'absolute', fontSize: 11, fontWeight: '800' },
+  blingStarTop: { top: -5, right: -4, color: '#facc15' },
+  blingStarBottom: { bottom: -5, left: -4, color: '#ffffff' },
+  langTogglePill: {
+    flexDirection: 'row',
+    backgroundColor: COLORS.navy950,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.4)',
+    padding: 2,
+  },
+  langPillBtn: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999 },
+  langPillBtnActive: { backgroundColor: COLORS.white },
+  langPillTxt: { color: '#cbd5e1', fontSize: 11, fontWeight: '800' },
+  langPillTxtActive: { color: COLORS.navy950 },
+  brandTitle: { color: COLORS.white, fontSize: 15, fontWeight: '800', letterSpacing: 0.7 },
+  brandSub: { color: COLORS.accentBlue, fontSize: 9, letterSpacing: 0.8, marginTop: 2, fontWeight: '700' },
+  seasonCard: {
+    borderRadius: 16,
+    overflow: 'hidden',
+    marginBottom: 14,
+    borderWidth: 1.5,
+    borderColor: COLORS.navy800,
+    backgroundColor: COLORS.navy950,
+  },
+  seasonMediaWrap: { position: 'relative', height: 158, overflow: 'hidden', backgroundColor: COLORS.black950 },
+  seasonImage: { width: '100%', height: '100%' },
+  seasonBadgeFloat: {
+    position: 'absolute',
+    top: 10,
+    left: 10,
+    backgroundColor: 'rgba(4, 11, 24, 0.9)',
+    borderWidth: 1,
+    borderColor: '#facc15',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  seasonBadgeFloatTxt: { color: '#facc15', fontSize: 10, fontWeight: '800' },
+  seasonOfferSticker: {
+    position: 'absolute',
+    bottom: 8,
+    left: 10,
+    right: 10,
+    backgroundColor: '#facc15',
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  seasonOfferStickerTxt: { color: COLORS.navy950, fontSize: 11, fontWeight: '800' },
+  seasonBody: { padding: 12 },
+  seasonEyebrow: { color: COLORS.accentBlue, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  seasonArrowBtn: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: COLORS.navy900,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.4)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  seasonArrowTxt: { color: COLORS.white, fontSize: 16, fontWeight: '800', lineHeight: 18 },
+  seasonTitleText: { color: COLORS.white, fontSize: 14, fontWeight: '800', marginBottom: 4 },
+  seasonSubText: { color: '#cbd5e1', fontSize: 11, lineHeight: 16, marginBottom: 10 },
+  seasonApplyBtn: {
+    backgroundColor: COLORS.white,
+    borderRadius: 10,
+    paddingVertical: 9,
+    alignItems: 'center',
+  },
+  seasonApplyBtnTxt: { color: COLORS.navy950, fontSize: 12, fontWeight: '800' },
+  seasonDotsRow: { flexDirection: 'row', justifyContent: 'center', gap: 8, marginTop: 10 },
+  seasonDotBtn: {
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.28)',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  seasonDotBtnActive: { backgroundColor: COLORS.white, borderColor: '#facc15' },
   tabBar: { flexDirection: 'row', backgroundColor: COLORS.navy900, padding: 6, gap: 6 },
   topTab: { flex: 1, paddingVertical: 9, borderRadius: 10, alignItems: 'center' },
   topTabActive: { backgroundColor: COLORS.white },

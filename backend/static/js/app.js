@@ -61,6 +61,13 @@
     const res = await fetch('/api/bootstrap/');
     state.bootstrap = await res.json();
 
+    if (window.GunaI18n && state.bootstrap.seasonal_campaigns) {
+      window.GunaI18n.setCampaigns(
+        state.bootstrap.seasonal_campaigns,
+        state.bootstrap.travels_info?.current_month
+      );
+    }
+
     prefillLoggedInUser();
     populateStates();
     populateVehiclesSelect();
@@ -951,6 +958,24 @@
     $('applyPromoBtn').addEventListener('click', async () => {
       await refreshQuote();
       validateAll(false);
+    });
+
+    document.addEventListener('guna:applyseason', async (e) => {
+      const detail = e.detail || {};
+      if (detail.promo_code) $('promoCode').value = detail.promo_code;
+      if (detail.trip_type) $('tripType').value = detail.trip_type;
+      const code = (detail.promo_code || '').toUpperCase();
+      if (code === 'GUNABULK20') {
+        if (parseInt($('vehicleCount').value || '1', 10) < 2) $('vehicleCount').value = '2';
+        if (parseInt($('passengers').value || '1', 10) < 6) $('passengers').value = '6';
+      } else if (code === 'YATRA18') {
+        if (parseInt($('passengers').value || '1', 10) < 6) $('passengers').value = '8';
+      } else if (code === 'SCHOOL15') {
+        if (parseInt($('passengers').value || '1', 10) < 10) $('passengers').value = '20';
+      }
+      await refreshQuote();
+      validateAll(false);
+      $('booking')?.scrollIntoView({ behavior: 'smooth' });
     });
 
     // Validate on typing across booking & payment inputs (only show inline errors on touched fields)

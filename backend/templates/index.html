@@ -17,8 +17,8 @@
   <!-- Top Black & White Announcement Ribbon -->
   <div class="top-ribbon">
     <div class="container ribbon-inner">
-      <span>🇮🇳 Tamil Nadu • Kerala • Karnataka • All Over India Permit Fleet</span>
-      <span>✦ Bulk Booking Offer: Use <strong>GUNABULK20</strong> for Flat 20% OFF</span>
+      <span data-i18n="ribbon_permit">🇮🇳 Tamil Nadu • Kerala • Karnataka • All Over India Permit Fleet</span>
+      <span data-i18n="ribbon_offer">✦ Bulk Booking Offer: Use <strong>GUNABULK20</strong> for Flat 20% OFF</span>
       <span>📞 Book Now: <strong>{{ travels_phone }}</strong></span>
     </div>
   </div>
@@ -27,29 +27,44 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <div class="brand-crest">G</div>
+        <div class="murugan-bling-logo" title="Guna Tour & Travels — Murugan Vel Blessing">
+          <img src="{% static 'images/murugan-vel-logo.jpg' %}" alt="Lord Murugan with Vel Logo" />
+          <span class="bling-sparkle s1">✦</span>
+          <span class="bling-sparkle s2">✦</span>
+        </div>
         <div>
           <div class="brand-name">{{ travels_name }}</div>
-          <div class="brand-sub">TRAVEL WITH TRUST • ALL OVER INDIA</div>
+          <div class="brand-sub" data-i18n="brand_sub">TRAVEL WITH TRUST • ALL OVER INDIA</div>
         </div>
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="#booking">Book Now</a>
-        <a href="#fleet">Our Fleet</a>
-        <a href="#offers">Bulk Offers</a>
-        <a href="#packages">Tour Packages</a>
-        <a href="#reviews">Video Reviews</a>
-        <a href="/my-bookings/" id="navMyBookingsLink">👤 My Bookings</a>
-        <a href="#app-download" class="nav-app-pill">📱 Download App</a>
+        <a href="#booking" data-i18n="nav_book">Book Now</a>
+        <a href="#fleet" data-i18n="nav_fleet">Our Fleet</a>
+        <a href="#offers" data-i18n="nav_offers">Bulk Offers</a>
+        <a href="#packages" data-i18n="nav_packages">Tour Packages</a>
+        <a href="#reviews" data-i18n="nav_reviews">Video Reviews</a>
+        <a href="/my-bookings/" id="navMyBookingsLink" data-i18n="nav_my_bookings">👤 My Bookings</a>
+        <a href="#app-download" class="nav-app-pill" data-i18n="nav_download">📱 Download App</a>
       </nav>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang-btn="en">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ta">தமிழ்</button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section (Reference Poster Layout in Navy Blue, Black & White) -->
+  <!-- Hero Section (Seasonal Animated Carousel + Reference Poster Layout in Navy Blue, Black & White) -->
   <section class="hero" id="top">
-    <div class="hero-bg">
-      <img src="{% static 'images/hero-banner.jpg' %}" alt="Guna Tour & Travels Luxury Innova & Tempo Traveller Fleet" />
+    <div class="hero-bg" id="heroCarouselBg">
+      <div class="hero-bg-slide active">
+        <img src="{% static 'images/season-devotional.jpg' %}" alt="Guna Tour & Travels Seasonal Devotional Fleet" />
+      </div>
+      <div class="hero-bg-slide">
+        <img src="{% static 'images/hero-banner.jpg' %}" alt="Guna Tour & Travels Luxury Innova & Tempo Traveller Fleet" />
+      </div>
       <div class="hero-overlay"></div>
     </div>
 
@@ -63,29 +78,32 @@
 
     <div class="container hero-grid">
       <div class="hero-content">
-        <div class="hero-tagline">Travel in Comfort, Arrive with Happiness</div>
-        <h1>GUNA<br/><span>TOURS &amp; TRAVELS</span></h1>
+        <div class="hero-tagline" data-i18n="hero_tagline">Travel in Comfort, Arrive with Happiness</div>
+        <h1>GUNA<br/><span data-i18n="hero_title_sub">TOURS &amp; TRAVELS</span></h1>
         <div class="hero-stars">★ &nbsp; ★ &nbsp; ★</div>
-        <div class="pillar-strip">SAFE &nbsp;|&nbsp; COMFORTABLE &nbsp;|&nbsp; RELIABLE</div>
-        <div class="responsibility-pill">★ &nbsp; YOUR JOURNEY, OUR RESPONSIBILITY &nbsp; ★</div>
+        <div class="pillar-strip" data-i18n="pillar_strip">SAFE &nbsp;|&nbsp; COMFORTABLE &nbsp;|&nbsp; RELIABLE</div>
+        <div class="responsibility-pill" data-i18n="resp_pill">★ &nbsp; YOUR JOURNEY, OUR RESPONSIBILITY &nbsp; ★</div>
 
         <div class="feature-pillars">
-          <div><span class="fp-icon">🛋️</span><span>SPACIOUS &amp; COMFORTABLE SEATING</span></div>
-          <div><span class="fp-icon">❄️</span><span>POWERFUL DUAL-ZONE AC</span></div>
-          <div><span class="fp-icon">🛡️</span><span>SAFE &amp; RELIABLE JOURNEY</span></div>
-          <div><span class="fp-icon">🧑‍✈️</span><span>EXPERIENCED HIGHWAY DRIVERS</span></div>
-          <div><span class="fp-icon">🧳</span><span>PERFECT FOR ALL YOUR TRAVEL NEEDS</span></div>
+          <div><span class="fp-icon">🛋️</span><span data-i18n="fp_1">SPACIOUS &amp; COMFORTABLE SEATING</span></div>
+          <div><span class="fp-icon">❄️</span><span data-i18n="fp_2">POWERFUL DUAL-ZONE AC</span></div>
+          <div><span class="fp-icon">🛡️</span><span data-i18n="fp_3">SAFE &amp; RELIABLE JOURNEY</span></div>
+          <div><span class="fp-icon">🧑‍✈️</span><span data-i18n="fp_4">EXPERIENCED HIGHWAY DRIVERS</span></div>
+          <div><span class="fp-icon">🧳</span><span data-i18n="fp_5">PERFECT FOR ALL YOUR TRAVEL NEEDS</span></div>
         </div>
 
         <div class="hero-actions">
-          <a href="#booking" class="btn btn-white">Book Your Vehicle Now →</a>
-          <a href="#offers" class="btn btn-navy-outline">Bulk Offers (Up to 20% OFF)</a>
-          <a href="#app-download" class="btn btn-black">⬇ Download Mobile App</a>
+          <a href="#booking" class="btn btn-white" data-i18n="btn_book_vehicle">Book Your Vehicle Now →</a>
+          <a href="#offers" class="btn btn-navy-outline" data-i18n="btn_bulk_offers">Bulk Offers (Up to 20% OFF)</a>
+          <a href="#app-download" class="btn btn-black" data-i18n="btn_download_app">⬇ Download Mobile App</a>
         </div>
       </div>
 
       <div class="hero-right-poster">
-        <div class="memorable-script">We Make Every Journey<br/><span>Memorable!</span></div>
+        <div class="memorable-script" data-i18n="memorable_script">We Make Every Journey<br/><span>Memorable!</span></div>
+
+        <!-- Seasonal Animated Carousel Spotlight Card -->
+        <div class="seasonal-spotlight-card" id="seasonalSpotlight"></div>
 
         <div class="hero-side-card">
           <div class="plaque-brand">GUNA</div>
@@ -118,17 +136,17 @@
 
   <!-- Reference-Style White 6-Service Bar + Tagline Ribbon -->
   <section class="services-strip">
-    <div class="our-services-tab">OUR SERVICES</div>
+    <div class="our-services-tab" data-i18n="our_services">OUR SERVICES</div>
     <div class="container services-strip-inner">
-      <div class="service-pill"><span>⛰️</span><strong>TOUR PACKAGES</strong></div>
-      <div class="service-pill"><span>🛕</span><strong>PILGRIMAGE TOURS</strong></div>
-      <div class="service-pill"><span>🗓️</span><strong>ONE DAY TRIPS</strong></div>
-      <div class="service-pill"><span>👨‍👩‍👧‍👦</span><strong>FAMILY &amp; GROUP TRAVEL</strong></div>
-      <div class="service-pill"><span>✈️</span><strong>AIRPORT TRANSFERS</strong></div>
-      <div class="service-pill"><span>🏢</span><strong>CORPORATE TRAVEL</strong></div>
+      <div class="service-pill"><span>⛰️</span><strong data-i18n="srv_packages">TOUR PACKAGES</strong></div>
+      <div class="service-pill"><span>🛕</span><strong data-i18n="srv_pilgrimage">PILGRIMAGE TOURS</strong></div>
+      <div class="service-pill"><span>🗓️</span><strong data-i18n="srv_oneday">ONE DAY TRIPS</strong></div>
+      <div class="service-pill"><span>👨‍👩‍👧‍👦</span><strong data-i18n="srv_family">FAMILY &amp; GROUP TRAVEL</strong></div>
+      <div class="service-pill"><span>✈️</span><strong data-i18n="srv_airport">AIRPORT TRANSFERS</strong></div>
+      <div class="service-pill"><span>🏢</span><strong data-i18n="srv_corporate">CORPORATE TRAVEL</strong></div>
     </div>
     <div class="poster-bottom-bar">
-      <span>— GUNA TOURS &amp; TRAVELS —</span> <em>Travel Together, Memories Forever</em> <span>—</span>
+      <span>— GUNA TOURS &amp; TRAVELS —</span> <em data-i18n="poster_footer_quote">Travel Together, Memories Forever</em> <span>—</span>
     </div>
   </section>
 
@@ -136,9 +154,9 @@
   <section class="section offers-section" id="offers">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">EXCLUSIVE DISCOUNTS</span>
-        <h2>Bulk Booking &amp; Festive Tour Offers</h2>
-        <p>Planning a wedding convoy, corporate retreat, or all-India pilgrimage? Click any offer to apply it directly to your booking.</p>
+        <span class="eyebrow" data-i18n="offers_eyebrow">EXCLUSIVE DISCOUNTS</span>
+        <h2 data-i18n="offers_title">Bulk Booking &amp; Festive Tour Offers</h2>
+        <p data-i18n="offers_desc">Planning a wedding convoy, corporate retreat, or all-India pilgrimage? Click any offer to apply it directly to your booking.</p>
       </div>
       <div class="offers-grid" id="offersGrid"></div>
     </div>
@@ -148,17 +166,17 @@
   <section class="section fleet-section" id="fleet">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">ALL-INDIA PERMIT FLEET</span>
-        <h2>Choose Your Royal Ride</h2>
-        <p>Sanitized, GPS-tracked vehicles with uniformed Pan-India highway chauffeurs.</p>
+        <span class="eyebrow" data-i18n="fleet_eyebrow">ALL-INDIA PERMIT FLEET</span>
+        <h2 data-i18n="fleet_title">Choose Your Royal Ride</h2>
+        <p data-i18n="fleet_desc">Sanitized, GPS-tracked vehicles with uniformed Pan-India highway chauffeurs.</p>
       </div>
       <div class="fleet-filter" id="fleetFilter">
-        <button class="filter-chip active" data-cat="all">All Vehicles</button>
-        <button class="filter-chip" data-cat="sedan">Sedans</button>
-        <button class="filter-chip" data-cat="suv">SUV / Crysta</button>
-        <button class="filter-chip" data-cat="tempo">Tempo Traveller</button>
-        <button class="filter-chip" data-cat="bus">Volvo Coach</button>
-        <button class="filter-chip" data-cat="luxury">Executive VIP</button>
+        <button class="filter-chip active" data-cat="all" data-i18n="cat_all">All Vehicles</button>
+        <button class="filter-chip" data-cat="sedan" data-i18n="cat_sedan">Sedans</button>
+        <button class="filter-chip" data-cat="suv" data-i18n="cat_suv">SUV / Crysta</button>
+        <button class="filter-chip" data-cat="tempo" data-i18n="cat_tempo">Tempo Traveller</button>
+        <button class="filter-chip" data-cat="bus" data-i18n="cat_bus">Volvo Coach</button>
+        <button class="filter-chip" data-cat="luxury" data-i18n="cat_luxury">Executive VIP</button>
       </div>
       <div class="fleet-grid" id="fleetGrid"></div>
     </div>
@@ -168,19 +186,19 @@
   <section class="section booking-section" id="booking">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">INSTANT RESERVATION &amp; SECURE CHECKOUT</span>
-        <h2>Book Your Trip &amp; Complete Payment</h2>
-        <p>Strict bank, UPI, card, and COD validation ensures error-free Razorpay processing and instant Travels Email + SMS alerts.</p>
+        <span class="eyebrow" data-i18n="book_eyebrow">INSTANT RESERVATION &amp; SECURE CHECKOUT</span>
+        <h2 data-i18n="book_title">Book Your Trip &amp; Complete Payment</h2>
+        <p data-i18n="book_desc">Strict bank, UPI, card, and COD validation ensures error-free Razorpay processing and instant Travels Email + SMS alerts.</p>
       </div>
 
       <div class="booking-layout">
         <form id="bookingForm" class="booking-card" novalidate>
           <!-- Step 1: Trip & Route Details -->
           <div class="form-block">
-            <div class="block-title"><span class="step-num">1</span> Route &amp; Trip Details (All India)</div>
+            <div class="block-title"><span class="step-num">1</span> <span data-i18n="step1_title">Route &amp; Trip Details (All India)</span></div>
             <div class="grid-2">
               <div class="field">
-                <label for="tripType">Trip Type *</label>
+                <label for="tripType" data-i18n="lbl_trip_type">Trip Type *</label>
                 <select id="tripType" name="trip_type">
                   <option value="outstation">All-India Outstation</option>
                   <option value="bulk">Bulk / Wedding / Corporate Fleet</option>
@@ -190,36 +208,36 @@
                 </select>
               </div>
               <div class="field">
-                <label for="vehicleSelect">Select Vehicle *</label>
+                <label for="vehicleSelect" data-i18n="lbl_vehicle">Select Vehicle *</label>
                 <select id="vehicleSelect" name="vehicle_id"></select>
               </div>
             </div>
 
             <div class="grid-2">
               <div class="field">
-                <label for="pickupState">Pickup State *</label>
+                <label for="pickupState" data-i18n="lbl_pickup_state">Pickup State *</label>
                 <select id="pickupState" name="pickup_state"></select>
               </div>
               <div class="field">
-                <label for="pickupCity">Pickup City *</label>
+                <label for="pickupCity" data-i18n="lbl_pickup_city">Pickup City *</label>
                 <input type="text" id="pickupCity" name="pickup_city" placeholder="e.g. Chennai, Bengaluru, Mumbai" value="Chennai" />
                 <small class="err-msg" data-err="pickup_city"></small>
               </div>
             </div>
 
             <div class="field">
-              <label for="pickupAddress">Full Pickup Address &amp; Landmark *</label>
+              <label for="pickupAddress" data-i18n="lbl_pickup_addr">Full Pickup Address &amp; Landmark *</label>
               <input type="text" id="pickupAddress" name="pickup_address" placeholder="Door No, Street, Area, Landmark" />
               <small class="err-msg" data-err="pickup_address"></small>
             </div>
 
             <div class="grid-2">
               <div class="field">
-                <label for="dropState">Destination State *</label>
+                <label for="dropState" data-i18n="lbl_drop_state">Destination State *</label>
                 <select id="dropState" name="drop_state"></select>
               </div>
               <div class="field">
-                <label for="dropCity">Destination City *</label>
+                <label for="dropCity" data-i18n="lbl_drop_city">Destination City *</label>
                 <input type="text" id="dropCity" name="drop_city" placeholder="e.g. Madurai, Goa, Delhi, Jaipur" value="Madurai" />
                 <small class="err-msg" data-err="drop_city"></small>
               </div>
@@ -227,32 +245,32 @@
 
             <div class="grid-4">
               <div class="field">
-                <label for="pickupDate">Pickup Date *</label>
+                <label for="pickupDate" data-i18n="lbl_pickup_date">Pickup Date *</label>
                 <input type="date" id="pickupDate" name="pickup_date" />
                 <small class="err-msg" data-err="pickup_date"></small>
               </div>
               <div class="field">
-                <label for="returnDate">Return Date *</label>
+                <label for="returnDate" data-i18n="lbl_return_date">Return Date *</label>
                 <input type="date" id="returnDate" name="return_date" />
                 <small class="err-msg" data-err="return_date"></small>
               </div>
               <div class="field">
-                <label for="vehicleCount">Vehicles</label>
+                <label for="vehicleCount" data-i18n="lbl_vehicles">Vehicles</label>
                 <input type="number" id="vehicleCount" name="vehicle_count" min="1" max="50" value="1" />
               </div>
               <div class="field">
-                <label for="passengers">Passengers</label>
+                <label for="passengers" data-i18n="lbl_passengers">Passengers</label>
                 <input type="number" id="passengers" name="passengers" min="1" max="500" value="4" />
               </div>
             </div>
 
             <div class="grid-2">
               <div class="field">
-                <label for="estimatedKm">Estimated Total Distance (km)</label>
+                <label for="estimatedKm" data-i18n="lbl_est_km">Estimated Total Distance (km)</label>
                 <input type="number" id="estimatedKm" name="estimated_km" min="100" max="20000" step="50" value="450" />
               </div>
               <div class="field">
-                <label for="promoCode">Bulk / Promo Code</label>
+                <label for="promoCode" data-i18n="lbl_promo">Bulk / Promo Code</label>
                 <div class="promo-input-row">
                   <input type="text" id="promoCode" name="promo_code" placeholder="e.g. GUNABULK20" />
                   <button type="button" id="applyPromoBtn" class="btn btn-navy-sm">Apply</button>
@@ -265,31 +283,31 @@
           <!-- Step 2: Customer Contact Details, WhatsApp & KYC/GST -->
           <div class="form-block">
             <div class="block-title" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
-              <span><span class="step-num">2</span> Customer Contact, WhatsApp &amp; KYC / GST Details</span>
+              <span><span class="step-num">2</span> <span data-i18n="step2_title">Customer Contact, WhatsApp &amp; KYC / GST Details</span></span>
               <a href="/my-bookings/" id="customerAuthBanner" style="font-size:0.78rem;color:var(--navy-700);font-weight:700;text-decoration:none;">
                 👤 Login / Save to My Bookings →
               </a>
             </div>
             <div class="grid-2">
               <div class="field">
-                <label for="customerName">Full Name *</label>
+                <label for="customerName" data-i18n="lbl_name">Full Name *</label>
                 <input type="text" id="customerName" name="customer_name" placeholder="Enter your full name" />
                 <small class="err-msg" data-err="customer_name"></small>
               </div>
               <div class="field">
-                <label for="customerEmail">Email Address *</label>
+                <label for="customerEmail" data-i18n="lbl_email">Email Address *</label>
                 <input type="email" id="customerEmail" name="customer_email" placeholder="you@example.com" />
                 <small class="err-msg" data-err="customer_email"></small>
               </div>
             </div>
             <div class="grid-2">
               <div class="field">
-                <label for="customerPhone">Mobile Number (+91) *</label>
+                <label for="customerPhone" data-i18n="lbl_phone">Mobile Number (+91) *</label>
                 <input type="tel" id="customerPhone" name="customer_phone" maxlength="10" placeholder="10-digit mobile" />
                 <small class="err-msg" data-err="customer_phone"></small>
               </div>
               <div class="field">
-                <label for="customerWhatsapp">WhatsApp Number (+91) *</label>
+                <label for="customerWhatsapp" data-i18n="lbl_wa">WhatsApp Number (+91) *</label>
                 <div class="promo-input-row">
                   <input type="tel" id="customerWhatsapp" name="customer_whatsapp" maxlength="10" placeholder="10-digit WhatsApp number" />
                   <button type="button" id="sameWhatsappBtn" class="btn btn-navy-sm">Same</button>
@@ -299,7 +317,7 @@
             </div>
             <div class="grid-3">
               <div class="field">
-                <label for="kycIdType">Aadhaar / PAN KYC (Optional)</label>
+                <label for="kycIdType" data-i18n="lbl_kyc_type">Aadhaar / PAN KYC (Optional)</label>
                 <select id="kycIdType" name="kyc_id_type">
                   <option value="">Not Provided / Optional</option>
                   <option value="Aadhaar">Aadhaar Card (12 Digits)</option>
@@ -308,45 +326,45 @@
                 <small class="err-msg" data-err="kyc_id_type"></small>
               </div>
               <div class="field">
-                <label for="kycIdNumber" id="lblKycIdNumber">Aadhaar / PAN Number</label>
+                <label for="kycIdNumber" id="lblKycIdNumber" data-i18n="lbl_kyc_num">Aadhaar / PAN Number</label>
                 <input type="text" id="kycIdNumber" name="kyc_id_number" placeholder="Select Aadhaar or PAN first" style="text-transform:uppercase;" />
                 <small class="err-msg" data-err="kyc_id_number"></small>
               </div>
               <div class="field">
-                <label for="gstNumber">Company GSTIN (Optional Invoice)</label>
+                <label for="gstNumber" data-i18n="lbl_gst">Company GSTIN (Optional Invoice)</label>
                 <input type="text" id="gstNumber" name="gst_number" maxlength="15" placeholder="e.g. 33AABCU9603R1ZM" style="text-transform:uppercase;" />
                 <small class="err-msg" data-err="gst_number"></small>
               </div>
             </div>
             <div class="field">
-              <label for="specialRequests">Special Requests (Optional)</label>
+              <label for="specialRequests" data-i18n="lbl_req">Special Requests (Optional)</label>
               <input type="text" id="specialRequests" name="special_requests" placeholder="Child seat, wheelchair space, extra luggage carrier, etc." />
             </div>
           </div>
 
           <!-- Step 3: Payment Mode Selection & Strict Interactive Validation Screen -->
           <div class="form-block">
-            <div class="block-title"><span class="step-num">3</span> Select Payment Method (Validated Razorpay &amp; COD)</div>
+            <div class="block-title"><span class="step-num">3</span> <span data-i18n="step3_title">Select Payment Method (Validated Razorpay &amp; COD)</span></div>
             <div class="payment-tabs" id="paymentTabs">
               <button type="button" class="pay-tab active" data-method="netbanking">
                 <span class="tab-icon">🏦</span>
-                <strong>Net Banking</strong>
-                <small>HDFC, ICICI, SBI &amp; 14+ Banks</small>
+                <strong data-i18n="pay_nb">Net Banking</strong>
+                <small data-i18n="pay_nb_sub">HDFC, ICICI, SBI &amp; 14+ Banks</small>
               </button>
               <button type="button" class="pay-tab" data-method="upi">
                 <span class="tab-icon">📲</span>
-                <strong>UPI Pay</strong>
-                <small>PhonePe, GPay, Paytm</small>
+                <strong data-i18n="pay_upi">UPI Pay</strong>
+                <small data-i18n="pay_upi_sub">PhonePe, GPay, Paytm</small>
               </button>
               <button type="button" class="pay-tab" data-method="card">
                 <span class="tab-icon">💳</span>
-                <strong>Credit / Debit Card</strong>
-                <small>Visa, Mastercard, RuPay</small>
+                <strong data-i18n="pay_card">Credit / Debit Card</strong>
+                <small data-i18n="pay_card_sub">Visa, Mastercard, RuPay</small>
               </button>
               <button type="button" class="pay-tab" data-method="cod">
                 <span class="tab-icon">💵</span>
-                <strong>Cash on Delivery</strong>
-                <small>Pay Driver at Pickup</small>
+                <strong data-i18n="pay_cod">Cash on Delivery</strong>
+                <small data-i18n="pay_cod_sub">Pay Driver at Pickup</small>
               </button>
             </div>
 
@@ -547,16 +565,16 @@
         <aside class="summary-sidebar">
           <div class="summary-card">
             <div class="summary-header">
-              <span>LIVE FARE ESTIMATE</span>
+              <span data-i18n="summary_header">LIVE FARE ESTIMATE</span>
               <strong id="summaryVehicleName">Select Vehicle</strong>
             </div>
             <div class="summary-rows">
-              <div><span>Duration</span><strong id="sumDays">1 Day</strong></div>
-              <div><span>Billable Distance</span><strong id="sumKm">300 km</strong></div>
-              <div><span>Base Fleet &amp; Driver</span><strong id="sumBase">₹0.00</strong></div>
-              <div class="discount-row"><span>Bulk / Promo Savings</span><strong id="sumDiscount">- ₹0.00</strong></div>
-              <div><span>GST (5%)</span><strong id="sumGst">₹0.00</strong></div>
-              <div class="total-row"><span>Total Payable</span><strong id="sumTotal">₹0.00</strong></div>
+              <div><span data-i18n="sum_days_lbl">Duration</span><strong id="sumDays">1 Day</strong></div>
+              <div><span data-i18n="sum_km_lbl">Billable Distance</span><strong id="sumKm">300 km</strong></div>
+              <div><span data-i18n="sum_base_lbl">Base Fleet &amp; Driver</span><strong id="sumBase">₹0.00</strong></div>
+              <div class="discount-row"><span data-i18n="sum_disc_lbl">Bulk / Promo Savings</span><strong id="sumDiscount">- ₹0.00</strong></div>
+              <div><span data-i18n="sum_gst_lbl">GST (5%)</span><strong id="sumGst">₹0.00</strong></div>
+              <div class="total-row"><span data-i18n="sum_total_lbl">Total Payable</span><strong id="sumTotal">₹0.00</strong></div>
             </div>
             <div class="alert-info-box">
               <strong>🔔 Instant Travels Notification</strong>
@@ -583,9 +601,9 @@
   <section class="section packages-section" id="packages">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">CURATED INDIA CIRCUITS</span>
-        <h2>Popular All-India Tour Packages</h2>
-        <p>Click any signature package to pre-fill your booking itinerary.</p>
+        <span class="eyebrow" data-i18n="pkg_eyebrow">CURATED INDIA CIRCUITS</span>
+        <h2 data-i18n="pkg_title">Popular All-India Tour Packages</h2>
+        <p data-i18n="pkg_desc">Click any signature package to pre-fill your booking itinerary.</p>
       </div>
       <div class="packages-grid" id="packagesGrid"></div>
     </div>
@@ -595,9 +613,9 @@
   <section class="section reviews-section" id="reviews">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">VERIFIED TRAVELER STORIES</span>
-        <h2>Customer Reviews &amp; Journey Videos</h2>
-        <p>Watch real customer journey videos and share your own experience by uploading a video or written review.</p>
+        <span class="eyebrow" data-i18n="rev_eyebrow">VERIFIED TRAVELER STORIES</span>
+        <h2 data-i18n="rev_title">Customer Reviews &amp; Journey Videos</h2>
+        <p data-i18n="rev_desc">Watch real customer journey videos and share your own experience by uploading a video or written review.</p>
       </div>
       <div class="reviews-layout">
         <div class="reviews-list" id="reviewsList"></div>
@@ -651,9 +669,9 @@
   <section class="section app-section" id="app-download">
     <div class="container app-grid">
       <div class="app-copy">
-        <span class="eyebrow">GUNA MOBILE APP (REACT NATIVE)</span>
-        <h2>Download the Guna Tour &amp; Travels App</h2>
-        <p>
+        <span class="eyebrow" data-i18n="app_eyebrow">GUNA MOBILE APP (REACT NATIVE)</span>
+        <h2 data-i18n="app_title">Download the Guna Tour &amp; Travels App</h2>
+        <p data-i18n="app_desc">
           Book All-India trips on the go, unlock exclusive app-only bulk wedding &amp; group discounts,
           upload travel review videos directly from your gallery, and pay via Razorpay NetBanking, PhonePe, GPay, Card, or COD.
         </p>
@@ -664,8 +682,8 @@
           <li>✓ Built with React Native for Android &amp; iOS</li>
         </ul>
         <div class="app-buttons">
-          <a href="{{ apk_download_url }}" class="btn btn-white">⬇ Download Android App (APK / Setup)</a>
-          <button type="button" class="btn btn-navy-outline" id="showQrGuideBtn">📱 How to Run Mobile App</button>
+          <a href="{{ apk_download_url }}" class="btn btn-white" data-i18n="app_dl_btn">⬇ Download Android App (.apk — Phones)</a>
+          <button type="button" class="btn btn-navy-outline" id="showQrGuideBtn" data-i18n="app_guide_btn">📱 How to Run Mobile App</button>
         </div>
       </div>
       <div class="app-visual">
@@ -720,6 +738,7 @@
     </div>
   </div>
 
+  <script src="{% static 'js/i18n_carousel.js' %}"></script>
   <script src="{% static 'js/app.js' %}"></script>
 </body>
 </html>
