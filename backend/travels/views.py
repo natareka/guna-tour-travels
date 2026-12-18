@@ -12,7 +12,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.db.models import Q
 from django.http import FileResponse, HttpResponse, JsonResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import status
 from rest_framework.authtoken.models import Token
@@ -723,9 +723,14 @@ def api_notifications_feed(request):
 
 def download_mobile_app(request):
     """
-    Serve the compiled APK if present in static/downloads/guna-travels.apk,
+    Redirect to external APK download URL (e.g. GitHub Releases) if configured,
+    else serve the compiled APK if present in static/downloads/guna-travels.apk,
     otherwise serve a clean Android App Install Package / Guide bundle.
     """
+    external_url = str(getattr(settings, 'ANDROID_APK_DOWNLOAD_URL', '')).strip()
+    if external_url.startswith(('http://', 'https://')):
+        return redirect(external_url)
+
     apk_path = settings.BASE_DIR / 'static' / 'downloads' / 'guna-travels.apk'
     if apk_path.exists():
         return FileResponse(open(apk_path, 'rb'), as_attachment=True, filename='Guna-Tour-Travels.apk')
