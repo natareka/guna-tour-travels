@@ -399,51 +399,62 @@ h1, h2, h3, .brand-name {
   font-weight: 600;
   margin-bottom: 6px;
 }
+.hero-brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 8px;
+  isolation: isolate;
+}
 .hero h1,
 .hero h1.guna-gold-navy-title {
   display: block;
+  position: relative;
   font-size: clamp(2.5rem, 4.8vw, 4.1rem);
-  line-height: 1.05;
-  margin: 0 0 4px;
+  line-height: 1.04;
+  margin: 0;
   background: linear-gradient(125deg, #fff6b7 0%, #facc15 24%, #0d2b66 48%, #f59e0b 68%, #081733 84%, #ffe57f 100%);
-  background-size: 260% 260%;
+  background-size: 240% 240%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 0.9px rgba(250, 204, 21, 0.72);
-  animation: gunaGoldNavyFlow 4.2s ease-in-out infinite, gunaGlowBlink 1.7s ease-in-out infinite alternate;
+  -webkit-text-stroke: 0.9px rgba(250, 204, 21, 0.85);
+  contain: layout paint;
+  animation: gunaGoldNavyFlow 4s ease-in-out infinite, gunaBlinkPulse 1.6s ease-in-out infinite alternate;
 }
 .hero-title-sub,
 .guna-gold-navy-sub {
   display: block;
+  position: relative;
   font-family: 'Cinzel', Georgia, serif;
   font-weight: 800;
   font-size: clamp(1.35rem, 2.55vw, 2.2rem);
   line-height: 1.15;
   letter-spacing: 1.4px;
-  margin: 0 0 8px;
+  margin: 0;
   background: linear-gradient(125deg, #fde047 0%, #0a224d 38%, #fef08a 62%, #173d7a 82%, #facc15 100%);
-  background-size: 260% 260%;
+  background-size: 240% 240%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 0.75px rgba(250, 204, 21, 0.78);
-  animation: gunaGoldNavyFlow 4.2s ease-in-out infinite reverse, gunaGlowBlink 1.7s ease-in-out infinite alternate;
+  -webkit-text-stroke: 0.75px rgba(250, 204, 21, 0.82);
+  contain: layout paint;
+  animation: gunaGoldNavyFlow 4s ease-in-out infinite reverse, gunaBlinkPulse 1.6s ease-in-out infinite alternate;
 }
 @keyframes gunaGoldNavyFlow {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
-@keyframes gunaGlowBlink {
+@keyframes gunaBlinkPulse {
   0% {
-    filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.45)) drop-shadow(0 0 14px rgba(15, 41, 87, 0.85)) brightness(0.95);
-  }
-  55% {
-    filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.85)) drop-shadow(0 0 26px rgba(30, 78, 176, 0.9)) brightness(1.12);
+    opacity: 0.76;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
   }
   100% {
-    filter: drop-shadow(0 0 22px rgba(255, 226, 95, 1)) drop-shadow(0 0 38px rgba(245, 158, 11, 0.85)) brightness(1.26);
+    opacity: 1;
+    text-shadow: 0 0 18px rgba(250, 204, 21, 0.42), 0 0 32px rgba(30, 78, 176, 0.55);
   }
 }
 .hero-stars {
@@ -494,16 +505,24 @@ h1, h2, h3, .brand-name {
 }
 .feature-pillars div:last-child { border-bottom: none; }
 .fp-icon { font-size: 1rem; }
-.hero-actions {
-  display: grid;
-  grid-template-columns: repeat(2, max-content);
+.hero-actions,
+.hero-actions-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 12px;
   max-width: 440px;
-  justify-content: start;
 }
-.hero-actions .btn-black {
-  grid-column: 1 / -1;
-  justify-self: center;
+.hero-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+}
+.hero-actions-center {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 .hero-right-poster {
   display: flex;
@@ -1409,6 +1428,6 @@ h1, h2, h3, .brand-name {
   .mobile-menu-btn { display: block; }
 }
 @media (max-width: 560px) {
-  .grid-2, .feature-pillars, .services-strip-inner, .hero-actions { grid-template-columns: 1fr; }
-  .hero-actions .btn-black { justify-self: stretch; }
+  .grid-2, .feature-pillars, .services-strip-inner { grid-template-columns: 1fr; }
+  .hero-actions-row { justify-content: center; }
 }

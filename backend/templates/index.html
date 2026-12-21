@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=20261221b" />
   {% if razorpay_live %}
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   {% endif %}
@@ -117,8 +117,10 @@
 
       <div class="hero-content">
         <div class="hero-tagline" data-i18n="hero_tagline">Travel in Comfort, Arrive with Happiness</div>
-        <h1 class="guna-gold-navy-title">GUNA</h1>
-        <div class="hero-title-sub guna-gold-navy-sub" data-i18n="hero_title_sub">TOURS &amp; TRAVELS</div>
+        <div class="hero-brand-lockup">
+          <h1 class="guna-gold-navy-title">GUNA</h1>
+          <div class="hero-title-sub guna-gold-navy-sub" data-i18n="hero_title_sub">TOURS &amp; TRAVELS</div>
+        </div>
         <div class="hero-stars">★ &nbsp; ★ &nbsp; ★</div>
         <div class="pillar-strip" data-i18n="pillar_strip">SAFE &nbsp;|&nbsp; COMFORTABLE &nbsp;|&nbsp; RELIABLE</div>
         <div class="responsibility-pill" data-i18n="resp_pill">★ &nbsp; YOUR JOURNEY, OUR RESPONSIBILITY &nbsp; ★</div>
@@ -131,10 +133,14 @@
           <div><span class="fp-icon">🧳</span><span data-i18n="fp_5">PERFECT FOR ALL YOUR TRAVEL NEEDS</span></div>
         </div>
 
-        <div class="hero-actions">
-          <a href="#booking" class="btn btn-white" data-i18n="btn_book_vehicle">Book Your Vehicle Now →</a>
-          <a href="#offers" class="btn btn-navy-outline" data-i18n="btn_bulk_offers">Bulk Offers (Up to 20% OFF)</a>
-          <a href="#app-download" class="btn btn-black" data-i18n="btn_download_app">⬇ Download Mobile App</a>
+        <div class="hero-actions hero-actions-stack">
+          <div class="hero-actions-row">
+            <a href="#booking" class="btn btn-white" data-i18n="btn_book_vehicle">Book Your Vehicle Now →</a>
+            <a href="#offers" class="btn btn-navy-outline" data-i18n="btn_bulk_offers">Bulk Offers (Up to 20% OFF)</a>
+          </div>
+          <div class="hero-actions-center">
+            <a href="#app-download" class="btn btn-black" data-i18n="btn_download_app">⬇ Download Mobile App</a>
+          </div>
         </div>
       </div>
 
@@ -745,7 +751,7 @@
     </div>
   </div>
 
-  <script src="{% static 'js/i18n_carousel.js' %}"></script>
-  <script src="{% static 'js/app.js' %}"></script>
+  <script src="{% static 'js/i18n_carousel.js' %}?v=20261221b"></script>
+  <script src="{% static 'js/app.js' %}?v=20261221b"></script>
 </body>
 </html>
