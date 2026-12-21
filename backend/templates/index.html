@@ -46,10 +46,15 @@
         <a href="/my-bookings/" id="navMyBookingsLink" data-i18n="nav_my_bookings">👤 My Bookings</a>
         <a href="#app-download" class="nav-app-pill" data-i18n="nav_download">📱 Download App</a>
       </nav>
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div class="nav-right-controls">
         <div class="lang-switcher" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang-btn="en">EN</button>
           <button type="button" class="lang-btn" data-lang-btn="ta">தமிழ்</button>
+        </div>
+        <div class="murugan-bling-logo nav-right-seal" title="Guna Tour & Travels — Murugan Vel Blessing">
+          <img src="{% static 'images/murugan-vel-logo.jpg' %}" alt="Lord Murugan with Vel Logo" />
+          <span class="bling-sparkle s1">✦</span>
+          <span class="bling-sparkle s2">✦</span>
         </div>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
       </div>
@@ -77,28 +82,6 @@
     </div>
 
     <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="hero-tagline" data-i18n="hero_tagline">Travel in Comfort, Arrive with Happiness</div>
-        <h1>GUNA<br/><span data-i18n="hero_title_sub">TOURS &amp; TRAVELS</span></h1>
-        <div class="hero-stars">★ &nbsp; ★ &nbsp; ★</div>
-        <div class="pillar-strip" data-i18n="pillar_strip">SAFE &nbsp;|&nbsp; COMFORTABLE &nbsp;|&nbsp; RELIABLE</div>
-        <div class="responsibility-pill" data-i18n="resp_pill">★ &nbsp; YOUR JOURNEY, OUR RESPONSIBILITY &nbsp; ★</div>
-
-        <div class="feature-pillars">
-          <div><span class="fp-icon">🛋️</span><span data-i18n="fp_1">SPACIOUS &amp; COMFORTABLE SEATING</span></div>
-          <div><span class="fp-icon">❄️</span><span data-i18n="fp_2">POWERFUL DUAL-ZONE AC</span></div>
-          <div><span class="fp-icon">🛡️</span><span data-i18n="fp_3">SAFE &amp; RELIABLE JOURNEY</span></div>
-          <div><span class="fp-icon">🧑‍✈️</span><span data-i18n="fp_4">EXPERIENCED HIGHWAY DRIVERS</span></div>
-          <div><span class="fp-icon">🧳</span><span data-i18n="fp_5">PERFECT FOR ALL YOUR TRAVEL NEEDS</span></div>
-        </div>
-
-        <div class="hero-actions">
-          <a href="#booking" class="btn btn-white" data-i18n="btn_book_vehicle">Book Your Vehicle Now →</a>
-          <a href="#offers" class="btn btn-navy-outline" data-i18n="btn_bulk_offers">Bulk Offers (Up to 20% OFF)</a>
-          <a href="#app-download" class="btn btn-black" data-i18n="btn_download_app">⬇ Download Mobile App</a>
-        </div>
-      </div>
-
       <div class="hero-right-poster">
         <div class="memorable-script" data-i18n="memorable_script">We Make Every Journey<br/><span>Memorable!</span></div>
 
@@ -119,7 +102,7 @@
             </div>
           </div>
 
-          <p class="dispatch-quote">COMFORT ON <strong>EVERY MILE</strong><br/>HAPPINESS AT <strong>EVERY DESTINATION</strong></p>
+          <p class="dispatch-quote">COMFORT ON <strong>EVERY MILE</strong> HAPPINESS AT <strong>EVERY DESTINATION</strong></p>
           <div class="coverage-box">
             📍 TAMIL NADU | KERALA | KARNATAKA<br/>
             <strong>ALL OVER INDIA (28 STATES &amp; 8 UTs)</strong>
@@ -131,6 +114,29 @@
           </div>
         </div>
       </div>
+
+      <div class="hero-content">
+        <div class="hero-tagline" data-i18n="hero_tagline">Travel in Comfort, Arrive with Happiness</div>
+        <h1 class="guna-gold-navy-title">GUNA<br/><span data-i18n="hero_title_sub">TOURS &amp; TRAVELS</span></h1>
+        <div class="hero-stars">★ &nbsp; ★ &nbsp; ★</div>
+        <div class="pillar-strip" data-i18n="pillar_strip">SAFE &nbsp;|&nbsp; COMFORTABLE &nbsp;|&nbsp; RELIABLE</div>
+        <div class="responsibility-pill" data-i18n="resp_pill">★ &nbsp; YOUR JOURNEY, OUR RESPONSIBILITY &nbsp; ★</div>
+
+        <div class="feature-pillars">
+          <div><span class="fp-icon">🛋️</span><span data-i18n="fp_1">SPACIOUS &amp; COMFORTABLE SEATING</span></div>
+          <div><span class="fp-icon">❄️</span><span data-i18n="fp_2">POWERFUL DUAL-ZONE AC</span></div>
+          <div><span class="fp-icon">🛡️</span><span data-i18n="fp_3">SAFE &amp; RELIABLE JOURNEY</span></div>
+          <div><span class="fp-icon">🧑‍✈️</span><span data-i18n="fp_4">EXPERIENCED HIGHWAY DRIVERS</span></div>
+          <div><span class="fp-icon">🧳</span><span data-i18n="fp_5">PERFECT FOR ALL YOUR TRAVEL NEEDS</span></div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-white" data-i18n="btn_book_vehicle">Book Your Vehicle Now →</a>
+          <a href="#offers" class="btn btn-navy-outline" data-i18n="btn_bulk_offers">Bulk Offers (Up to 20% OFF)</a>
+          <a href="#app-download" class="btn btn-black" data-i18n="btn_download_app">⬇ Download Mobile App</a>
+        </div>
+      </div>
+
     </div>
   </section>
 

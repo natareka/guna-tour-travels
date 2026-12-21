@@ -331,8 +331,8 @@
     const dict = DICT[currentLang] || DICT.en;
     const isTa = currentLang === 'ta';
 
-    // Update or create full-bleed animated background slides
-    if (bgHost.children.length !== campaigns.length) {
+    // Update or create full-bleed animated background slides cleanly without flickering
+    if (bgHost.querySelectorAll('.hero-bg-slide').length !== campaigns.length) {
       bgHost.innerHTML =
         campaigns
           .map(
@@ -355,15 +355,10 @@
     const offer = isTa ? active.offer_ta : active.offer_en;
 
     cardHost.innerHTML = `
-      <div class="seasonal-card-media">
-        <img src="${active.image}" alt="${title}" class="seasonal-thumb-anim" />
-        <div class="seasonal-media-grad"></div>
-        <span class="seasonal-month-pill">${badge}</span>
-        <div class="seasonal-offer-sticker">✨ ${offer}</div>
-      </div>
+      <div class="seasonal-offer-bar">✨ ${offer}</div>
       <div class="seasonal-card-body">
         <div class="seasonal-card-top">
-          <span class="eyebrow-sm">${dict.season_eyebrow}</span>
+          <span class="eyebrow-sm">${badge} • ${dict.season_eyebrow}</span>
           <div class="carousel-nav-btns">
             <button type="button" class="car-arrow" id="carPrevBtn" aria-label="Previous season">‹</button>
             <button type="button" class="car-arrow" id="carNextBtn" aria-label="Next season">›</button>
@@ -372,7 +367,7 @@
         <h4>${title}</h4>
         <p>${subtitle}</p>
         <div class="seasonal-actions-row">
-          <button type="button" class="btn btn-white btn-sm" id="claimSeasonBtn">
+          <button type="button" class="btn seasonal-claim-btn btn-sm" id="claimSeasonBtn">
             ${dict.season_apply_btn}
           </button>
         </div>
