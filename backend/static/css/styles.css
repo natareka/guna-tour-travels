@@ -401,9 +401,10 @@ h1, h2, h3, .brand-name {
 }
 .hero h1,
 .hero h1.guna-gold-navy-title {
-  font-size: clamp(2.4rem, 4.8vw, 4.1rem);
-  line-height: 0.98;
-  margin-bottom: 8px;
+  display: block;
+  font-size: clamp(2.5rem, 4.8vw, 4.1rem);
+  line-height: 1.05;
+  margin: 0 0 4px;
   background: linear-gradient(125deg, #fff6b7 0%, #facc15 24%, #0d2b66 48%, #f59e0b 68%, #081733 84%, #ffe57f 100%);
   background-size: 260% 260%;
   -webkit-background-clip: text;
@@ -412,11 +413,15 @@ h1, h2, h3, .brand-name {
   -webkit-text-stroke: 0.9px rgba(250, 204, 21, 0.72);
   animation: gunaGoldNavyFlow 4.2s ease-in-out infinite, gunaGlowBlink 1.7s ease-in-out infinite alternate;
 }
-.hero h1 span,
-.hero h1.guna-gold-navy-title span {
-  display: inline-block;
-  font-size: clamp(1.45rem, 2.75vw, 2.35rem);
+.hero-title-sub,
+.guna-gold-navy-sub {
+  display: block;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.55vw, 2.2rem);
+  line-height: 1.15;
   letter-spacing: 1.4px;
+  margin: 0 0 8px;
   background: linear-gradient(125deg, #fde047 0%, #0a224d 38%, #fef08a 62%, #173d7a 82%, #facc15 100%);
   background-size: 260% 260%;
   -webkit-background-clip: text;
@@ -490,9 +495,15 @@ h1, h2, h3, .brand-name {
 .feature-pillars div:last-child { border-bottom: none; }
 .fp-icon { font-size: 1rem; }
 .hero-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
   gap: 12px;
+  max-width: 440px;
+  justify-content: start;
+}
+.hero-actions .btn-black {
+  grid-column: 1 / -1;
+  justify-self: center;
 }
 .hero-right-poster {
   display: flex;
@@ -1398,5 +1409,6 @@ h1, h2, h3, .brand-name {
   .mobile-menu-btn { display: block; }
 }
 @media (max-width: 560px) {
-  .grid-2, .feature-pillars, .services-strip-inner { grid-template-columns: 1fr; }
+  .grid-2, .feature-pillars, .services-strip-inner, .hero-actions { grid-template-columns: 1fr; }
+  .hero-actions .btn-black { justify-self: stretch; }
 }
