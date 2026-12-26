@@ -111,6 +111,14 @@ export default function App() {
     inputRange: [0, 1],
     outputRange: ['#facc15', '#ffffff'],
   });
+  const gunaGoldNavyColor = blingAnim.interpolate({
+    inputRange: [0, 0.5, 1],
+    outputRange: ['#ffe57f', '#1e4eb0', '#facc15'],
+  });
+  const gunaSubNavyGoldColor = blingAnim.interpolate({
+    inputRange: [0, 0.5, 1],
+    outputRange: ['#60a5fa', '#facc15', '#fde047'],
+  });
   const sparkleGoldOpacity = blingAnim.interpolate({
     inputRange: [0, 1],
     outputRange: [0.35, 1],
@@ -834,8 +842,32 @@ export default function App() {
               <View style={styles.posterTopBar}>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.posterItalic}>{tr.heroItalic}</Text>
-                  <Text style={styles.posterBrandBig}>GUNA</Text>
-                  <Text style={styles.posterBrandSub}>TOURS &amp; TRAVELS • ★ ★ ★</Text>
+                  <Animated.Text
+                    style={[
+                      styles.posterBrandBig,
+                      {
+                        color: gunaGoldNavyColor,
+                        textShadowColor: 'rgba(250, 204, 21, 0.9)',
+                        textShadowOffset: { width: 0, height: 0 },
+                        textShadowRadius: 12,
+                      },
+                    ]}
+                  >
+                    GUNA
+                  </Animated.Text>
+                  <Animated.Text
+                    style={[
+                      styles.posterBrandSub,
+                      {
+                        color: gunaSubNavyGoldColor,
+                        textShadowColor: 'rgba(30, 78, 176, 0.95)',
+                        textShadowOffset: { width: 0, height: 0 },
+                        textShadowRadius: 8,
+                      },
+                    ]}
+                  >
+                    TOURS &amp; TRAVELS • ★ ★ ★
+                  </Animated.Text>
                 </View>
                 <View style={styles.shieldBox}>
                   <Text style={styles.shieldStars}>★ ★ ★</Text>
