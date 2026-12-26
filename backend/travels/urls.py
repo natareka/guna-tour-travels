@@ -20,5 +20,6 @@ urlpatterns = [
     path('api/my-bookings/', views.api_my_bookings, name='api_my_bookings'),
     path('api/reviews/', views.api_reviews, name='api_reviews'),
     path('api/notifications/', views.api_notifications_feed, name='api_notifications_feed'),
+    path('api/ai-trip-assistant/', views.api_ai_trip_assistant, name='api_ai_trip_assistant'),
     path('api/app/download/', views.download_mobile_app, name='download_mobile_app'),
 ]

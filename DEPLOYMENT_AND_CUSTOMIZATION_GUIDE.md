@@ -90,7 +90,19 @@ TWILIO_AUTH_TOKEN=xxxxxxxx
 TWILIO_FROM_NUMBER=+1xxxxxxxxxx
 ```
 
-### E. Fleet, Bulk Offers, Tour Packages & Prices
+### E. In-App LLM Trip Itinerary Assistant (Gemini / OpenAI)
+Set either a **Google Gemini API Key** or an **OpenAI API Key** in `backend/.env` (and Render Environment Variables):
+```env
+LLM_PROVIDER=auto
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+# Or use OpenAI:
+# OPENAI_API_KEY=sk-...
+# OPENAI_MODEL=gpt-4o-mini
+```
+> When no API key is configured (or if an upstream LLM times out), the assistant automatically falls back to the built-in Smart Fleet Planner grounded in your live DB vehicles and promo codes (`GUNABULK20`, `YATRA18`, etc.).
+
+### F. Fleet, Bulk Offers, Tour Packages & Prices
 - **Option 1 (No Code):** Log into `http://127.0.0.1:8000/admin/` and add/edit Vehicles, Bulk Offers, Tour Packages, or Bookings directly.
 - **Option 2 (Code):** Edit `backend/travels/management/commands/seed_guna_data.py`.
 

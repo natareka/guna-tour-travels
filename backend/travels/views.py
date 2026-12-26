@@ -5,7 +5,7 @@ import hmac
 import re
 import uuid
 from datetime import date, datetime
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal
 
 from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
@@ -20,6 +20,11 @@ from rest_framework.decorators import api_view, parser_classes
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 
+from .llm_assistant import (
+    generate_ai_trip_plan,
+    is_llm_configured,
+    resolve_llm_provider,
+)
 from .models import (
     Booking,
     BulkOffer,
@@ -39,6 +44,7 @@ from .payment_service import (
     validate_payment_payload,
     verify_razorpay_payment,
 )
+from .pricing import compute_quote, quantize_money
 from .serializers import (
     BookingSerializer,
     BulkOfferSerializer,
@@ -116,8 +122,8 @@ def _serialize_user_payload(user):
     }
 
 
-def _quantize_money(val: Decimal) -> Decimal:
-    return val.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+_quantize_money = quantize_money
+_compute_quote = compute_quote
 
 
 def _safe_int(val, default: int, minimum: int = 1, maximum: int = 100000) -> int:
@@ -126,79 +132,6 @@ def _safe_int(val, default: int, minimum: int = 1, maximum: int = 100000) -> int
     except (TypeError, ValueError):
         return default
     return max(minimum, min(maximum, parsed))
-
-
-def _compute_quote(
-    vehicle: Vehicle,
-    pickup_date: date,
-    return_date: date,
-    estimated_km: int,
-    vehicle_count: int,
-    passengers: int,
-    promo_code: str = '',
-):
-    days = max(1, (return_date - pickup_date).days + 1)
-    km = max(100, int(estimated_km or 300))
-    count = max(1, int(vehicle_count or 1))
-    pax = max(1, int(passengers or 1))
-
-    min_km_billable = days * 250
-    billable_km = max(km, min_km_billable)
-    distance_cost = Decimal(billable_km) * vehicle.rate_per_km
-    day_floor = Decimal(days) * vehicle.base_day_rate
-    per_vehicle_base = max(distance_cost, day_floor) + (Decimal(days) * vehicle.driver_allowance)
-    base_amount = _quantize_money(per_vehicle_base * Decimal(count))
-
-    applied_offer = None
-    discount_amount = Decimal('0.00')
-    offer_message = ''
-
-    code_clean = (promo_code or '').strip().upper()
-    if code_clean:
-        offer = BulkOffer.objects.filter(promo_code__iexact=code_clean, is_active=True).first()
-        if not offer or not offer.is_currently_valid():
-            offer_message = f"Promo code '{code_clean}' is invalid or expired."
-        elif count < offer.min_vehicles:
-            offer_message = f"Code '{code_clean}' requires at least {offer.min_vehicles} vehicles."
-        elif days < offer.min_days:
-            offer_message = f"Code '{code_clean}' requires at least {offer.min_days} days."
-        elif pax < offer.min_passengers:
-            offer_message = f"Code '{code_clean}' requires at least {offer.min_passengers} passengers."
-        else:
-            applied_offer = offer
-            discount_amount = _quantize_money(base_amount * (offer.discount_percent / Decimal('100')))
-            offer_message = f"Applied {offer.promo_code} ({offer.discount_percent}% OFF)"
-    else:
-        # Automatic bulk fleet discount suggestion if user books 2+ vehicles
-        auto_offer = (
-            BulkOffer.objects.filter(
-                is_active=True,
-                min_vehicles__lte=count,
-                min_days__lte=days,
-                min_passengers__lte=pax,
-            )
-            .order_by('-discount_percent')
-            .first()
-        )
-        if auto_offer and auto_offer.is_currently_valid() and count >= 2:
-            applied_offer = auto_offer
-            discount_amount = _quantize_money(base_amount * (auto_offer.discount_percent / Decimal('100')))
-            offer_message = f"Auto Bulk Offer Applied: {auto_offer.promo_code} ({auto_offer.discount_percent}% OFF)"
-
-    taxable = max(Decimal('0.00'), base_amount - discount_amount)
-    gst_amount = _quantize_money(taxable * Decimal('0.05'))
-    total_amount = _quantize_money(taxable + gst_amount)
-
-    return {
-        'days': days,
-        'billable_km': billable_km,
-        'base_amount': base_amount,
-        'discount_amount': discount_amount,
-        'gst_amount': gst_amount,
-        'total_amount': total_amount,
-        'applied_offer': applied_offer,
-        'offer_message': offer_message,
-    }
 
 
 @ensure_csrf_cookie
@@ -325,6 +258,8 @@ def api_bootstrap(request):
             'smtp_configured': smtp_ready,
             'sms_provider': settings.SMS_PROVIDER,
             'sms_configured': sms_ready,
+            'ai_assistant_configured': is_llm_configured(),
+            'ai_provider': resolve_llm_provider(),
         },
         'current_user': _serialize_user_payload(request.user),
         'indian_states': INDIAN_STATES,
@@ -818,3 +753,32 @@ def download_mobile_app(request):
     response = HttpResponse(guide_text, content_type='text/plain; charset=utf-8')
     response['Content-Disposition'] = 'attachment; filename="Guna-Tour-Travels-App-Setup.txt"'
     return response
+
+
+@api_view(['POST'])
+def api_ai_trip_assistant(request):
+    """In-App LLM Trip Itinerary Assistant grounded in live fleet & bulk offers."""
+    prompt_text = str(request.data.get('prompt') or '').strip()
+    language = str(request.data.get('language') or 'en').strip().lower()
+    raw_date = str(request.data.get('pickup_date') or '').strip()
+
+    pickup_dt = None
+    if raw_date:
+        try:
+            pickup_dt = datetime.strptime(raw_date, '%Y-%m-%d').date()
+        except ValueError:
+            return Response(
+                {'error': 'pickup_date must be formatted as YYYY-MM-DD.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+    try:
+        plan = generate_ai_trip_plan(
+            prompt_text=prompt_text,
+            language=language,
+            pickup_date=pickup_dt,
+        )
+    except ValueError as exc:
+        return Response({'error': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+
+    return Response(plan, status=status.HTTP_200_OK)

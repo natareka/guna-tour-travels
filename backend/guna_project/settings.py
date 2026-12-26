@@ -150,6 +150,15 @@ TWILIO_FROM_NUMBER = os.getenv('TWILIO_FROM_NUMBER', '').strip()
 
 ANDROID_APK_DOWNLOAD_URL = os.getenv('ANDROID_APK_DOWNLOAD_URL', '/api/app/download/')
 
+# In-App LLM Trip Assistant configuration (Gemini / OpenAI / Smart Fallback)
+LLM_PROVIDER = os.getenv('LLM_PROVIDER', 'auto').strip().lower()
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', '').strip()
+GEMINI_MODEL = os.getenv('GEMINI_MODEL', 'gemini-2.5-flash').strip() or 'gemini-2.5-flash'
+OPENAI_API_KEY = os.getenv('OPENAI_API_KEY', '').strip()
+OPENAI_MODEL = os.getenv('OPENAI_MODEL', 'gpt-4o-mini').strip() or 'gpt-4o-mini'
+LLM_BASE_URL = os.getenv('LLM_BASE_URL', 'https://api.openai.com/v1').strip()
+LLM_TIMEOUT = int(os.getenv('LLM_TIMEOUT', '15'))
+
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework.authentication.TokenAuthentication',

@@ -2,6 +2,7 @@
 
 import hashlib
 import hmac
+import json
 from datetime import date, timedelta
 from unittest.mock import MagicMock, patch
 from django.conf import settings
@@ -443,3 +444,101 @@ class GunaTravelsEndToEndTests(TestCase):
         self.assertEqual(res.status_code, 201)
         self.assertIsNotNone(res.json()['video_url'])
         self.assertTrue(CustomerReview.objects.filter(customer_name='Deepa Lakshmi').exists())
+
+    def test_ai_trip_assistant_chennai_rameswaram_fallback_and_gunabulk20(self):
+        res = self.client.post('/api/ai-trip-assistant/', {
+            'prompt': 'Family trip from Chennai to Rameswaram for 12 people, 3 days',
+            'language': 'en',
+        }, format='json')
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertEqual(data['trip']['pickup_city'], 'Chennai')
+        self.assertEqual(data['trip']['drop_city'], 'Rameswaram')
+        self.assertEqual(data['trip']['pickup_state'], 'Tamil Nadu')
+        self.assertEqual(data['trip']['drop_state'], 'Tamil Nadu')
+        self.assertEqual(data['trip']['days'], 3)
+        self.assertEqual(data['trip']['passengers'], 12)
+        self.assertGreaterEqual(data['primary_option']['total_seats'], 12)
+        self.assertEqual(len(data['itinerary']), 3)
+        # Bulk alternative must suggest 2x Innova Crysta unlocking GUNABULK20
+        self.assertIsNotNone(data['bulk_alternative'])
+        self.assertEqual(data['bulk_alternative']['promo_code'], 'GUNABULK20')
+        self.assertGreaterEqual(data['bulk_alternative']['vehicle_count'], 2)
+        self.assertGreater(float(data['bulk_alternative']['discount_amount']), 0)
+
+    @patch('travels.llm_assistant.requests.post')
+    def test_ai_trip_assistant_live_gemini_llm_grounding(self, mock_post):
+        innova = Vehicle.objects.filter(name__icontains='Innova').first()
+        llm_json = {
+            'pickup_city': 'Chennai',
+            'pickup_state': 'Tamil Nadu',
+            'drop_city': 'Rameswaram',
+            'drop_state': 'Tamil Nadu',
+            'trip_type': 'bulk',
+            'days': 3,
+            'passengers': 12,
+            'estimated_km': 1220,
+            'recommended_vehicle_id': innova.id,
+            'vehicle_count': 2,
+            'promo_code': 'GUNABULK20',
+            'summary': 'Book 2x Toyota Innova Crysta for 12 people and unlock FLAT 20% OFF with GUNABULK20.',
+            'vehicle_reasoning': 'Two 7-seater Innovas seat 14 comfortably for family luggage.',
+            'discount_reasoning': '2 vehicles for 3 days qualifies for GUNABULK20.',
+            'itinerary': [
+                {'day': 1, 'title': 'Chennai to Rameswaram', 'route': 'Chennai -> Trichy -> Pamban', 'highlights': 'Pamban Bridge sunset', 'approx_km': 560},
+                {'day': 2, 'title': 'Temple & Dhanushkodi', 'route': 'Ramanathaswamy -> Dhanushkodi', 'highlights': '22 Theerthams & Ram Setu', 'approx_km': 100},
+                {'day': 3, 'title': 'Return to Chennai', 'route': 'Rameswaram -> Madurai -> Chennai', 'highlights': 'Highway return drop', 'approx_km': 560},
+            ],
+            'travel_tips': ['Leave Chennai by 5 AM.'],
+        }
+        mock_resp = MagicMock()
+        mock_resp.raise_for_status = MagicMock()
+        mock_resp.json.return_value = {
+            'candidates': [{'content': {'parts': [{'text': json.dumps(llm_json)}]}}]
+        }
+        mock_post.return_value = mock_resp
+
+        with override_settings(
+            LLM_PROVIDER='gemini',
+            GEMINI_API_KEY='AIzaTestDummyKey123',
+            GEMINI_MODEL='gemini-2.5-flash',
+        ):
+            res = self.client.post('/api/ai-trip-assistant/', {
+                'prompt': 'Family trip from Chennai to Rameswaram for 12 people, 3 days',
+                'language': 'en',
+            }, format='json')
+
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertTrue(data['llm_used'])
+        self.assertEqual(data['provider'], 'gemini')
+        self.assertEqual(data['primary_option']['promo_code'], 'GUNABULK20')
+        self.assertEqual(data['primary_option']['vehicle_count'], 2)
+        self.assertGreater(float(data['primary_option']['discount_amount']), 0)
+        # Ensure live DB inventory context was grounded in the system prompt
+        _, kwargs = mock_post.call_args
+        sys_text = kwargs['json']['systemInstruction']['parts'][0]['text']
+        self.assertIn('GUNABULK20', sys_text)
+        self.assertIn('LIVE_INVENTORY_JSON', sys_text)
+
+    @patch('travels.llm_assistant.requests.post', side_effect=RuntimeError('Simulated API timeout'))
+    def test_ai_trip_assistant_validation_and_timeout_fallback(self, _mock_post):
+        bad_res = self.client.post('/api/ai-trip-assistant/', {'prompt': 'hi'}, format='json')
+        self.assertEqual(bad_res.status_code, 400)
+
+        bad_date = self.client.post('/api/ai-trip-assistant/', {
+            'prompt': 'Chennai to Ooty 4 days 6 people',
+            'pickup_date': '26-12-2026',
+        }, format='json')
+        self.assertEqual(bad_date.status_code, 400)
+
+        with override_settings(LLM_PROVIDER='gemini', GEMINI_API_KEY='AIzaTestDummyKey123'):
+            res = self.client.post('/api/ai-trip-assistant/', {
+                'prompt': 'பயணம் சென்னை முதல் ராமேஸ்வரம் 12 பேர் 3 நாட்கள்',
+                'language': 'ta',
+            }, format='json')
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertFalse(data['llm_used'])
+        self.assertEqual(data['provider'], 'smart_fallback')
+        self.assertIn('Gemini API fallback', data['fallback_reason'])

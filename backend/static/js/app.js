@@ -18,6 +18,11 @@
 
   const $ = (id) => document.getElementById(id);
   const money = (v) => `₹${Number(v || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const esc = (str) => {
+    const div = document.createElement('div');
+    div.textContent = str == null ? '' : String(str);
+    return div.innerHTML;
+  };
 
   function getCookie(name) {
     const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
@@ -57,9 +62,11 @@
     const fmt = (d) => d.toISOString().split('T')[0];
     $('pickupDate').value = fmt(today);
     $('returnDate').value = fmt(tomorrow);
+    if ($('aiPickupDate')) $('aiPickupDate').value = fmt(today);
 
     const res = await fetch('/api/bootstrap/');
     state.bootstrap = await res.json();
+    updateAiProviderBadge();
 
     if (window.GunaI18n && state.bootstrap.seasonal_campaigns) {
       window.GunaI18n.setCampaigns(
@@ -1047,6 +1054,187 @@
         <button type="button" class="btn btn-navy" style="width:100%;" onclick="document.getElementById('receiptModal').classList.remove('open')">Got It</button>
       `;
       $('receiptModal').classList.add('open');
+    });
+
+    bindAiAssistant();
+  }
+
+  function updateAiProviderBadge() {
+    const badge = $('aiProviderBadge');
+    if (!badge) return;
+    const integ = state.bootstrap?.integrations || {};
+    if (integ.ai_assistant_configured) {
+      badge.classList.add('live');
+      badge.textContent = `Live LLM: ${(integ.ai_provider || 'AI').toUpperCase()}`;
+    } else {
+      badge.classList.remove('live');
+      badge.textContent = 'Smart Fleet Planner (Ready)';
+    }
+  }
+
+  function bindAiAssistant() {
+    const form = $('aiAssistantForm');
+    if (!form) return;
+
+    document.querySelectorAll('[data-ai-sample]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('aiTripPrompt').value = btn.dataset.aiSample || '';
+        form.dispatchEvent(new Event('submit', { cancelable: true }));
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const prompt = ($('aiTripPrompt')?.value || '').trim();
+      const errEl = $('aiErrorMsg');
+      const btn = $('aiGenerateBtn');
+      const resultPanel = $('aiResultPanel');
+      errEl.textContent = '';
+
+      if (prompt.length < 6) {
+        errEl.textContent = 'Please describe your trip (origin, destination, people, days).';
+        return;
+      }
+
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Planning your itinerary & vehicle...';
+
+      try {
+        const lang = localStorage.getItem('guna_lang') || 'en';
+        const res = await fetch('/api/ai-trip-assistant/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken'),
+          },
+          body: JSON.stringify({
+            prompt,
+            language: lang,
+            pickup_date: $('aiPickupDate')?.value || $('pickupDate')?.value || '',
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.error || 'Unable to generate itinerary right now.';
+          return;
+        }
+        renderAiPlan(data, resultPanel);
+      } catch (err) {
+        errEl.textContent = 'Network error while reaching AI Trip Assistant.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+    });
+  }
+
+  function renderOptionCard(opt, isBulkAlt) {
+    if (!opt) return '';
+    return `
+      <div class="ai-fleet-box ${isBulkAlt ? 'bulk-alt' : ''}">
+        <div>
+          <span class="offer-badge" style="background:${isBulkAlt ? '#075985' : '#0f172a'};color:#fff;">
+            ${esc(opt.label)}
+          </span>
+          <h4>${esc(opt.vehicle_count)}x ${esc(opt.vehicle_name)}</h4>
+          <small style="color:var(--muted);">${esc(opt.total_seats)} total seats (${esc(opt.seats_each)}/vehicle)</small>
+          ${
+            opt.promo_code
+              ? `<div style="margin-top:6px;"><span class="ai-provider-pill live">Promo: ${esc(opt.promo_code)} (${esc(opt.discount_percent)}% OFF)</span></div>`
+              : ''
+          }
+          <div style="margin-top:8px;">
+            <div class="ai-price-line"><span>Base Fleet &amp; Driver</span><span>${money(opt.base_amount)}</span></div>
+            <div class="ai-price-line" style="color:#166534;"><span>Promo Savings</span><span>- ${money(opt.discount_amount)}</span></div>
+            <div class="ai-price-line"><span>GST (5%)</span><span>${money(opt.gst_amount)}</span></div>
+            <div class="ai-price-line total"><span>Estimated Total</span><span>${money(opt.total_amount)}</span></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-navy" style="width:100%;" data-apply-ai-opt="${isBulkAlt ? 'bulk' : 'primary'}">
+          Apply ${esc(opt.promo_code || 'Plan')} &amp; Book →
+        </button>
+      </div>
+    `;
+  }
+
+  function renderAiPlan(plan, host) {
+    if (!host) return;
+    const t = plan.trip || {};
+    const engineTag = plan.llm_used
+      ? `✨ Live LLM (${String(plan.provider || '').toUpperCase()} • ${plan.model})`
+      : '⚡ Smart Fleet Planner (Live DB Grounded)';
+
+    const itineraryHtml = (plan.itinerary || [])
+      .map(
+        (d) => `
+        <div class="ai-day-item">
+          <div class="ai-day-head">
+            <strong>Day ${esc(d.day)}: ${esc(d.title)}</strong>
+            <span class="ai-day-km">~${esc(d.approx_km)} km</span>
+          </div>
+          <div class="ai-day-route">${esc(d.route)}</div>
+          <p class="ai-day-highlights">${esc(d.highlights)}</p>
+        </div>`
+      )
+      .join('');
+
+    const tipsHtml = (plan.travel_tips || []).map((tip) => `<li>${esc(tip)}</li>`).join('');
+
+    host.innerHTML = `
+      <div class="ai-summary-banner">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:1.02rem;">${esc(t.pickup_city)} → ${esc(t.drop_city)}</strong>
+          <span class="ai-provider-pill ${plan.llm_used ? 'live' : ''}">${esc(engineTag)}</span>
+        </div>
+        <p style="margin:8px 0 0;font-size:0.88rem;color:#e2e8f0;">${esc(plan.summary)}</p>
+        <div class="ai-summary-meta">
+          <span>👥 ${esc(t.passengers)} Passengers</span>
+          <span>🗓️ ${esc(t.days)} Days (${esc(t.pickup_date)} → ${esc(t.return_date)})</span>
+          <span>🛣️ ~${esc(t.estimated_km)} km Round Trip</span>
+        </div>
+      </div>
+
+      <p style="font-size:0.84rem;color:var(--navy-950);margin:0 0 10px;">
+        <strong>Vehicle &amp; Discount Insight:</strong> ${esc(plan.vehicle_reasoning)} ${esc(plan.discount_reasoning)}
+      </p>
+
+      <div class="ai-fleet-cards">
+        ${renderOptionCard(plan.primary_option, false)}
+        ${renderOptionCard(plan.bulk_alternative, true)}
+      </div>
+
+      <h4 style="color:var(--navy-950);margin:8px 0;">Day-by-Day Route Itinerary</h4>
+      <div class="ai-itinerary-list">${itineraryHtml}</div>
+
+      ${
+        tipsHtml
+          ? `<div class="ai-tips-box"><strong>Chauffeur &amp; Route Tips:</strong><ul>${tipsHtml}</ul></div>`
+          : ''
+      }
+    `;
+
+    host.querySelectorAll('[data-apply-ai-opt]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const chosen = btn.dataset.applyAiOpt === 'bulk' ? plan.bulk_alternative : plan.primary_option;
+        if (!chosen) return;
+        $('tripType').value = chosen.trip_type || 'outstation';
+        $('vehicleSelect').value = String(chosen.vehicle_id);
+        $('pickupState').value = t.pickup_state;
+        $('pickupCity').value = t.pickup_city;
+        $('dropState').value = t.drop_state;
+        $('dropCity').value = t.drop_city;
+        $('pickupDate').value = t.pickup_date;
+        $('returnDate').value = t.return_date;
+        $('vehicleCount').value = String(chosen.vehicle_count);
+        $('passengers').value = String(t.passengers);
+        $('estimatedKm').value = String(t.estimated_km);
+        $('promoCode').value = chosen.promo_code || '';
+        $('specialRequests').value = `AI Planned Itinerary: ${t.pickup_city} to ${t.drop_city} (${t.days} days, ${t.passengers} pax)`;
+        await refreshQuote();
+        validateAll(false);
+        document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+      });
     });
   }
 

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=20261221b" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=20261226a" />
   {% if razorpay_live %}
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   {% endif %}
@@ -38,6 +38,7 @@
         </div>
       </a>
       <nav class="nav-links" id="navLinks">
+        <a href="#ai-assistant" data-i18n="nav_ai">✨ AI Trip Planner</a>
         <a href="#booking" data-i18n="nav_book">Book Now</a>
         <a href="#fleet" data-i18n="nav_fleet">Our Fleet</a>
         <a href="#offers" data-i18n="nav_offers">Bulk Offers</a>
@@ -192,6 +193,63 @@
         <button class="filter-chip" data-cat="luxury" data-i18n="cat_luxury">Executive VIP</button>
       </div>
       <div class="fleet-grid" id="fleetGrid"></div>
+    </div>
+  </section>
+
+  <!-- AI Trip Itinerary & Vehicle Assistant (LLM + Live Fleet Grounding) -->
+  <section class="section ai-assistant-section" id="ai-assistant">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="ai_eyebrow">✨ IN-APP AI TRIP &amp; FLEET PLANNER (LLM)</span>
+        <h2 data-i18n="ai_title">AI Trip Itinerary Assistant</h2>
+        <p data-i18n="ai_desc">Describe your trip in plain English or Tamil — our AI matches the right vehicle (Tempo Traveller / Innova), unlocks bulk discounts like GUNABULK20, calculates real fare estimates, and builds a day-by-day route.</p>
+      </div>
+
+      <div class="ai-assistant-shell">
+        <form id="aiAssistantForm" class="ai-prompt-card">
+          <div class="ai-prompt-head">
+            <span class="ai-pill-badge">🤖 Context-Grounded LLM + Live Fleet Pricing</span>
+            <span class="ai-provider-pill" id="aiProviderBadge">Checking AI Engine...</span>
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <label for="aiTripPrompt" data-i18n="ai_prompt_lbl">Tell us your route, passenger count &amp; trip duration *</label>
+            <textarea id="aiTripPrompt" name="prompt" rows="3" required placeholder='e.g. "Family trip from Chennai to Rameswaram for 12 people, 3 days"'></textarea>
+          </div>
+
+          <div class="ai-samples-row">
+            <span class="ai-samples-label">Try sample:</span>
+            <button type="button" class="ai-chip-btn" data-ai-sample="Family trip from Chennai to Rameswaram for 12 people, 3 days">
+              🛕 Chennai → Rameswaram (12 pax, 3 days)
+            </button>
+            <button type="button" class="ai-chip-btn" data-ai-sample="Wedding convoy from Madurai to Coimbatore for 14 guests, 2 days">
+              💍 Wedding Convoy (14 pax, GUNABULK20)
+            </button>
+            <button type="button" class="ai-chip-btn" data-ai-sample="School tour from Bengaluru to Ooty and Mysuru for 40 students, 3 days">
+              🎓 School Bus Tour (40 students, 3 days)
+            </button>
+          </div>
+
+          <div class="ai-submit-row">
+            <div class="ai-date-wrap">
+              <label for="aiPickupDate">Preferred Start Date</label>
+              <input type="date" id="aiPickupDate" />
+            </div>
+            <button type="submit" id="aiGenerateBtn" class="btn btn-navy" data-i18n="ai_btn_plan">
+              ✨ Plan My Trip with AI
+            </button>
+          </div>
+          <small id="aiErrorMsg" class="err-msg" style="display:block;margin-top:6px;"></small>
+        </form>
+
+        <div id="aiResultPanel" class="ai-result-card" aria-live="polite">
+          <div class="ai-empty-state">
+            <div class="ai-empty-icon">🧭</div>
+            <h3>Ready to plan your All-India journey</h3>
+            <p>Enter your trip idea above or click a sample trip chip to generate vehicle recommendations, <strong>GUNABULK20 / YATRA18</strong> savings, exact fare estimate, and a day-by-day itinerary.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -751,7 +809,7 @@
     </div>
   </div>
 
-  <script src="{% static 'js/i18n_carousel.js' %}?v=20261221b"></script>
-  <script src="{% static 'js/app.js' %}?v=20261221b"></script>
+  <script src="{% static 'js/i18n_carousel.js' %}?v=20261226a"></script>
+  <script src="{% static 'js/app.js' %}?v=20261226a"></script>
 </body>
 </html>
